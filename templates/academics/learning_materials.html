@@ -1,0 +1,905 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Materials | CampusAI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --surface: #151f35;
+            --surface-soft: #1b2740;
+            --border: #293650;
+            --text: #f1f5ff;
+            --muted: #9aa9c0;
+            --primary: #695cff;
+            --primary-hover: #5748e8;
+            --input: #101a2e;
+            --shadow: 0 12px 35px rgba(0,0,0,.12);
+        }
+
+        body.light-theme {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f1f3ff;
+            --border: #e2e7f0;
+            --text: #172033;
+            --muted: #68758a;
+            --primary: #635bdb;
+            --primary-hover: #5047c9;
+            --input: #ffffff;
+            --shadow: 0 10px 30px rgba(25,35,65,.06);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .25s, color .25s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navbar */
+
+        .topbar {
+            height: 76px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, #6655ff, #a04df4);
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .brand span:last-child {
+            color: #8975ff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-btn {
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--surface-soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .nav-btn, .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .nav-btn:hover, .primary-btn:hover {
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 7px 20px rgba(105,92,255,.25);
+        }
+
+        /* Main layout */
+
+        .container {
+            max-width: 1160px;
+            width: 92%;
+            margin: 35px auto 60px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: #8d80ff;
+        }
+
+        /* Hero */
+        /* Compact Learning Materials Banner */
+        .materials-hero {
+            width: 100%;
+            min-height: 175px;
+            height: auto;
+            padding: 28px 34px;
+            margin-bottom: 32px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+
+            position: relative;
+            overflow: hidden;
+
+            border-radius: 18px;
+            color: #ffffff;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+        }
+
+        .materials-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .materials-hero .eyebrow {
+            display: block;
+            color: #e2ddff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 10px;
+        }
+
+        .materials-hero h1 {
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0 0 9px;
+        }
+
+        .materials-hero p {
+            color: #eeeaff;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .materials-hero-icon {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            border-radius: 16px;
+
+            color: white;
+            font-size: 29px;
+        }
+
+        @media (max-width: 600px) {
+            .materials-hero {
+                min-height: 150px;
+                padding: 23px 20px;
+                border-radius: 14px;
+            }
+
+            .materials-hero h1 {
+                font-size: 24px;
+            }
+
+            .materials-hero p {
+                font-size: 12px;
+            }
+
+            .materials-hero-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+        }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            {% comment %} gap: 25px; {% endcomment %}
+            {% comment %} padding: 38px 34px; {% endcomment %}
+            border-radius: 21px;
+            color: white;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+            margin-bottom: 38px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #e2ddff;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #eeeaff;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .hero-icon {
+            flex-shrink: 0;
+            width: 88px;
+            height: 88px;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            font-size: 39px;
+        }
+
+        /* Section headings */
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-label {
+            color: #8b7bff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Messages */
+
+        .alert {
+            padding: 13px 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        /* Filter */
+
+        .filter-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 23px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .filter-title i {
+            color: #8979ff;
+            font-size: 19px;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-form select {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--input);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .filter-form select:focus {
+            border-color: var(--primary);
+        }
+
+        .clear-btn {
+            padding: 12px 14px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .clear-btn:hover {
+            color: #9586ff;
+        }
+
+        /* Materials */
+
+        .materials-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .materials-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .material-card {
+            min-width: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            transition: .2s ease;
+        }
+
+        .material-card:hover {
+            transform: translateY(-3px);
+            border-color: #7667ed;
+            box-shadow: var(--shadow);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .pdf-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(239,68,68,.13);
+            color: #f87171;
+            font-size: 23px;
+        }
+
+        .pdf-label {
+            padding: 6px 10px;
+            border-radius: 20px;
+            color: #ff8585;
+            background: rgba(239,68,68,.12);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .material-card h3 {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .material-info {
+            display: grid;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .info-row span:first-child {
+            color: var(--muted);
+        }
+
+        .info-row span:last-child {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .material-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 14px 0 18px;
+            flex-grow: 1;
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 9px;
+        }
+
+        .view-btn, .download-btn {
+            flex: 1;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 9px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .view-btn {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            color: #998cff;
+        }
+
+        .download-btn {
+            background: linear-gradient(110deg, #6254f5, #9259ed);
+            color: white;
+        }
+
+        .download-btn:hover {
+            color: white;
+            opacity: .9;
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 17px;
+            display: grid;
+            place-items: center;
+            background: var(--surface-soft);
+            color: #9181ff;
+            border-radius: 17px;
+            font-size: 27px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .materials-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .topbar {
+                height: 68px;
+                padding: 0 4%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .brand-icon {
+                width: 37px;
+                height: 37px;
+            }
+
+            .nav-btn {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+                border-radius: 16px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-form button,
+            .filter-form select {
+                width: 100%;
+            }
+
+            .materials-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="topbar">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            <span class="brand-icon">C</span>
+            <span>Campus<span>AI</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <button class="theme-btn" id="themeToggle"
+                    type="button" aria-label="Toggle theme">
+                <i class="bi bi-sun-fill"></i>
+            </button>
+
+            <a href="{% url 'academics:dashboard' %}" class="nav-btn">
+                <i class="bi bi-arrow-left"></i>
+                Academic Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="{% url 'accounts:dashboard' %}">
+                <i class="bi bi-house"></i> Dashboard
+            </a>
+            <i class="bi bi-chevron-right"></i>
+            <span>Learning Materials</span>
+        </div>
+
+        <!-- Hero -->
+        <!-- Compact Learning Materials Hero -->
+        <section class="materials-hero">
+            <div class="materials-hero-content">
+                <span class="eyebrow">STUDENT LEARNING RESOURCES</span>
+                <h1>Learning Materials</h1>
+                <p>
+                    Explore subject notes, academic resources and
+                    semester-wise study materials in one place.
+                </p>
+            </div>
+
+            <div class="materials-hero-icon">
+                <i class="bi bi-journal-bookmark-fill"></i>
+            </div>
+        </section>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">
+                    <i class="bi bi-info-circle"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Filter Section -->
+        <section class="filter-card">
+
+            <h3 class="filter-title">
+                <i class="bi bi-funnel"></i>
+                Find Study Materials
+            </h3>
+
+            <form method="GET"
+                  action="{% url 'materials:learning_materials' %}"
+                  class="filter-form">
+
+                <select name="regulation">
+                    <option value="">All Regulations</option>
+
+                    <option value="R2021"
+                        {% if selected_regulation == 'R2021' %}selected{% endif %}>
+                        Regulation 2021
+                    </option>
+
+                    <option value="R2025"
+                        {% if selected_regulation == 'R2025' %}selected{% endif %}>
+                        Regulation 2025
+                    </option>
+                </select>
+
+                <select name="semester">
+                    <option value="">All Semesters</option>
+
+                    {% for number in "12345678" %}
+                        <option value="{{ number }}"
+                            {% if selected_semester == number|stringformat:"s" %}selected{% endif %}>
+                            Semester {{ number }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    <i class="bi bi-search"></i>
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'materials:learning_materials' %}"
+                   class="clear-btn">
+                    Clear Filters
+                </a>
+            </form>
+        </section>
+
+        <!-- Materials List -->
+        <section>
+
+            <div class="materials-heading">
+                <div class="section-heading">
+                    <div class="section-label">STUDY LIBRARY</div>
+                    <h2>Available Materials</h2>
+                    <p>Access and download your academic resources.</p>
+                </div>
+
+                {% if can_upload_material %}
+                    <a href="{% url 'materials:upload_material' %}"
+                       class="primary-btn">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        Upload Material
+                    </a>
+                {% endif %}
+            </div>
+
+            {% if materials %}
+
+                <div class="materials-grid">
+
+                    {% for material in materials %}
+
+                        <article class="material-card">
+
+                            <div class="card-top">
+                                <div class="pdf-icon">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </div>
+                                <span class="pdf-label">PDF DOCUMENT</span>
+                            </div>
+
+                            <h3>{{ material.title }}</h3>
+
+                            <div class="material-info">
+
+                                <div class="info-row">
+                                    <span>Subject</span>
+                                    <span>{{ material.subject.subject_name }}</span>
+                                </div>
+
+                                <div class="info-row">
+                                    <span>Subject Code</span>
+                                    <span>{{ material.subject.subject_code }}</span>
+                                </div>
+
+                                <div class="info-row">
+                                    <span>Semester</span>
+                                    <span>{{ material.subject.semester_number }}</span>
+                                </div>
+
+                                <div class="info-row">
+                                    <span>Uploaded</span>
+                                    <span>{{ material.uploaded_at|date:"d M Y" }}</span>
+                                </div>
+
+                            </div>
+
+                            <p class="material-description">
+                                {{ material.description|default:"Study material uploaded for this subject." }}
+                            </p>
+
+                            {% if material.file %}
+                                <div class="material-actions">
+
+                                    <a href="{{ material.file.url }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="view-btn">
+                                        <i class="bi bi-eye"></i>
+                                        View PDF
+                                    </a>
+
+                                    <a href="{{ material.file.url }}"
+                                       download
+                                       class="download-btn">
+                                        <i class="bi bi-download"></i>
+                                        Download
+                                    </a>
+
+                                </div>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="bi bi-folder2-open"></i>
+                    </div>
+
+                    <h3>No Learning Materials Available</h3>
+
+                    <p>
+                        No study materials match your current selection.
+                        Try changing your filters or check again later.
+                    </p>
+
+                    {% if can_upload_material %}
+                        <a href="{% url 'materials:upload_material' %}"
+                           class="primary-btn">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            Upload First Material
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <!-- Theme Toggle -->
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = themeToggle.querySelector("i");
+
+        function applyTheme(theme) {
+            document.body.classList.toggle("light-theme", theme === "light");
+
+            themeIcon.className = theme === "light"
+                ? "bi bi-moon-stars-fill"
+                : "bi bi-sun-fill";
+        }
+
+        const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const isLight = document.body.classList.contains("light-theme");
+            const newTheme = isLight ? "dark" : "light";
+
+            localStorage.setItem("campusai-theme", newTheme);
+            applyTheme(newTheme);
+        });
+    </script>
+
+</body>
+</html>

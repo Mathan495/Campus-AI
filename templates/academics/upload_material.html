@@ -1,0 +1,653 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Learning Material | CampusAI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0b1020;
+            --surface: #151f35;
+            --soft: #1c2942;
+            --border: #293650;
+            --text: #f1f5ff;
+            --muted: #9aa9c0;
+            --input: #101a2e;
+            --primary: #695cff;
+            --danger: #fb7185;
+        }
+
+        body.light-theme {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --soft: #f1f3ff;
+            --border: #e2e7f0;
+            --text: #172033;
+            --muted: #68758a;
+            --input: #ffffff;
+            --primary: #635bdb;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .2s, color .2s;
+        }
+
+        a { text-decoration: none; }
+
+        /* Navbar */
+
+        .topbar {
+            height: 72px;
+            padding: 0 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg, #6655ff, #a04df4);
+        }
+
+        .brand-ai { color: #917dff; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .theme-btn {
+            width: 41px;
+            height: 41px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            background: var(--soft);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .nav-btn, .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .nav-btn:hover, .submit-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Page */
+
+        .page-container {
+            width: 92%;
+            max-width: 950px;
+            margin: 30px auto 55px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a { color: #9485ff; }
+
+        /* Compact Hero */
+
+        .page-hero {
+            padding: 23px 27px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+        }
+
+        .hero-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #e3ddff;
+            margin-bottom: 8px;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .page-hero p {
+            color: #eeeaff;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .hero-icon {
+            width: 57px;
+            height: 57px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            font-size: 25px;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 19px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-heading-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #9889ff;
+            background: var(--soft);
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .form-heading h2 {
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px;
+        }
+
+        .form-group { min-width: 0; }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .required { color: #f87171; }
+
+        .form-group input:not([type="checkbox"]),
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: var(--input);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            transition: border .2s, box-shadow .2s;
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(105,92,255,.12);
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .help-text {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .errorlist {
+            color: var(--danger);
+            font-size: 11px;
+            padding-left: 17px;
+            margin-top: 6px;
+        }
+
+        .non-field-errors {
+            margin-bottom: 15px;
+        }
+
+        /* PDF upload helper */
+
+        .file-upload-area {
+            padding: 16px;
+            border: 1px dashed #7668e9;
+            border-radius: 10px;
+            background: var(--soft);
+        }
+
+        .file-upload-area label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .file-upload-area label i {
+            color: #9687ff;
+            font-size: 16px;
+        }
+
+        /* Messages */
+
+        .alert {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Actions */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-top: 22px;
+            margin-top: 23px;
+            border-top: 1px solid var(--border);
+        }
+
+        .submit-btn { min-width: 155px; }
+
+        .cancel-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .cancel-btn:hover { border-color: var(--primary); }
+
+        @media(max-width: 650px) {
+            .topbar { padding: 0 4%; }
+            .page-container { margin-top: 22px; }
+            .page-hero { padding: 20px; }
+            .page-hero h1 { font-size: 21px; }
+            .hero-icon { width: 46px; height: 46px; font-size: 20px; }
+            .form-card { padding: 19px; }
+            .form-grid { grid-template-columns: 1fr; gap: 16px; }
+            .full-width { grid-column: auto; }
+            .nav-btn { padding: 10px; font-size: 11px; }
+        }
+
+        @media(max-width: 380px) {
+            .brand { font-size: 17px; }
+            .nav-btn { font-size: 0; }
+            .nav-btn i { font-size: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="{% url 'accounts:dashboard' %}" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Campus<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill"></i>
+        </button>
+
+        <a href="{% url 'materials:learning_materials' %}" class="nav-btn">
+            <i class="bi bi-arrow-left"></i>
+            View Materials
+        </a>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <div class="breadcrumb">
+        <a href="{% url 'accounts:dashboard' %}">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+        <i class="bi bi-chevron-right"></i>
+        <a href="{% url 'materials:learning_materials' %}">Learning Materials</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Upload Material</span>
+    </div>
+
+    <!-- Compact Page Header -->
+    <section class="page-hero">
+        <div>
+            <span class="hero-label">FACULTY RESOURCE MANAGEMENT</span>
+            <h1>Upload Learning Material</h1>
+            <p>Add academic resources for students by department, regulation and semester.</p>
+        </div>
+
+        <div class="hero-icon">
+            <i class="bi bi-cloud-arrow-up"></i>
+        </div>
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">
+                <i class="bi bi-info-circle"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Upload Form -->
+    <section class="form-card">
+
+        <div class="form-heading">
+            <div class="form-heading-icon">
+                <i class="bi bi-file-earmark-plus"></i>
+            </div>
+            <div>
+                <h2>Material Information</h2>
+                <p>Enter the details below to publish a study resource.</p>
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="non-field-errors">
+                {{ form.non_field_errors }}
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.department.id_for_label }}">
+                        Department <span class="required">*</span>
+                    </label>
+                    {{ form.department }}
+                    {{ form.department.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.regulation.id_for_label }}">
+                        Regulation <span class="required">*</span>
+                    </label>
+                    {{ form.regulation }}
+                    {{ form.regulation.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.semester_number.id_for_label }}">
+                        Semester <span class="required">*</span>
+                    </label>
+                    {{ form.semester_number }}
+                    {{ form.semester_number.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.subject.id_for_label }}">
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <select name="subject" id="id_subject"
+                            class="form-control" required>
+                        <option value="">
+                            Select department, regulation and semester first
+                        </option>
+
+                        {% for subject in form.fields.subject.queryset %}
+                            <option
+                                value="{{ subject.pk }}"
+                                data-department="{{ subject.department }}"
+                                data-regulation="{{ subject.regulation }}"
+                                data-semester="{{ subject.semester_number }}"
+                                {% if form.subject.value|stringformat:"s" == subject.pk|stringformat:"s" %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ subject.subject_code }} - {{ subject.subject_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    {{ form.subject.errors }}
+                    <p class="help-text">
+                        Select a department, regulation and semester to find subjects.
+                    </p>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.title.id_for_label }}">
+                        Material Title <span class="required">*</span>
+                    </label>
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.description.id_for_label }}">
+                        Description
+                    </label>
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <div class="file-upload-area">
+                        <label for="{{ form.file.id_for_label }}">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Upload PDF <span class="required">*</span>
+                        </label>
+
+                        {{ form.file }}
+                        {{ form.file.errors }}
+
+                        <p class="help-text">
+                            PDF files only. Maximum file size: 10 MB.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    Upload Material
+                </button>
+
+                <a href="{% url 'materials:learning_materials' %}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<script>
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = themeToggle.querySelector("i");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-stars-fill"
+            : "bi bi-sun-fill";
+    }
+
+    applyTheme(localStorage.getItem("campusai-theme") || "dark");
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.body.classList.contains("light-theme") ? "light" : "dark";
+
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+
+    // Dynamic subject filtering
+    const departmentSelect = document.getElementById("id_department");
+    const regulationSelect = document.getElementById("id_regulation");
+    const semesterSelect = document.getElementById("id_semester_number");
+    const subjectSelect = document.getElementById("id_subject");
+
+    const allSubjects = Array.from(subjectSelect.options).slice(1);
+
+    function filterSubjects() {
+        const department = departmentSelect.value;
+        const regulation = regulationSelect.value;
+        const semester = semesterSelect.value;
+
+        const previousValue = subjectSelect.value;
+
+        subjectSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select a subject";
+
+        subjectSelect.appendChild(placeholder);
+
+        if (!department || !regulation || !semester) {
+            placeholder.textContent =
+                "Select department, regulation and semester first";
+            return;
+        }
+
+        const matchingSubjects = allSubjects.filter(option => {
+            return option.dataset.department === department
+                && option.dataset.regulation === regulation
+                && option.dataset.semester === semester;
+        });
+
+        matchingSubjects.forEach(option => {
+            subjectSelect.appendChild(option.cloneNode(true));
+        });
+
+        if (matchingSubjects.some(option => option.value === previousValue)) {
+            subjectSelect.value = previousValue;
+        }
+
+        if (matchingSubjects.length === 0) {
+            placeholder.textContent =
+                "No subjects found for these selections";
+        }
+    }
+
+    departmentSelect.addEventListener("change", filterSubjects);
+    regulationSelect.addEventListener("change", filterSubjects);
+    semesterSelect.addEventListener("change", filterSubjects);
+
+    filterSubjects();
+</script>
+
+</body>
+</html>

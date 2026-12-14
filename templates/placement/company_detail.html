@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ company.name }} Preparation | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #141c30;
+            --surface-light: #1c2741;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(11,16,32,.95);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--purple-light);
+        }
+
+        .page-container {
+            max-width: 1120px;
+            margin: auto;
+            padding: 30px 20px 55px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: var(--purple-light);
+        }
+
+        /* Company Hero */
+        .company-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 29px;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #5126a8, #7044d5 55%, #4338ca);
+            margin-bottom: 30px;
+        }
+
+        .company-hero::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            right: 8%;
+            top: -115px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-icon {
+            width: 62px;
+            height: 62px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .company-name {
+            color: white;
+            font-size: clamp(23px, 4vw, 30px);
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .company-description {
+            color: #e9ddff;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 650px;
+        }
+
+        .website-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 17px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: white;
+            border: 1px solid rgba(255,255,255,.4);
+            background: rgba(255,255,255,.12);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .website-button:hover {
+            color: white;
+            background: rgba(255,255,255,.23);
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 18px;
+            font-weight: 750;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Topic Cards */
+        .topic-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 23px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: .25s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167,139,250,.4);
+            box-shadow: 0 12px 28px rgba(0,0,0,.15);
+        }
+
+        .topic-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .aptitude-icon {
+            color: #93c5fd;
+            background: rgba(59,130,246,.15);
+        }
+
+        .technical-icon {
+            color: #86efac;
+            background: rgba(34,197,94,.14);
+        }
+
+        .interview-icon {
+            color: #fcd34d;
+            background: rgba(245,158,11,.14);
+        }
+
+        .topic-title {
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .aptitude-title { color: #93c5fd; }
+        .technical-title { color: #86efac; }
+        .interview-title { color: #fcd34d; }
+
+        .topic-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 43px;
+            margin-bottom: 17px;
+        }
+
+        .topic-divider {
+            border-color: var(--border);
+            opacity: 1;
+            margin: 0 0 17px;
+        }
+
+        .topic-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 10px;
+        }
+
+        .topic-content {
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.9;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            flex: 1;
+        }
+
+        .topic-content:empty::before {
+            content: "Preparation topics will be updated soon.";
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .practice-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 22px;
+            padding: 11px 13px;
+            border-radius: 9px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .aptitude-button {
+            background: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .aptitude-button:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .technical-button {
+            background: #16a34a;
+            border: 1px solid #16a34a;
+        }
+
+        .technical-button:hover {
+            background: #15803d;
+            color: white;
+        }
+
+        .interview-note {
+            padding: 12px;
+            margin-top: 22px;
+            border-radius: 9px;
+            background: rgba(59,130,246,.10);
+            border: 1px solid rgba(59,130,246,.2);
+            color: #93c5fd;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .bottom-action {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .all-companies-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 19px;
+            border-radius: 9px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .all-companies-button:hover {
+            background: var(--purple);
+            color: white;
+            border-color: var(--purple);
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            padding-top: 35px;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --surface-light: #edf0f7;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255,255,255,.96);
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .topic-card:hover {
+            box-shadow: 0 12px 28px rgba(15,23,42,.07);
+        }
+
+        body.light-theme .interview-note {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                padding: 22px 14px 40px;
+            }
+
+            .company-hero {
+                padding: 22px 19px;
+            }
+
+            .company-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+
+            .topic-card {
+                padding: 19px;
+            }
+
+            .topic-description {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            Campus<span>AI</span>
+        </a>
+
+        <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                id="themeToggle" type="button" aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:company_preparation' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        All Companies
+    </a>
+
+    <!-- Company Header -->
+    <section class="company-hero">
+
+        <div class="hero-content d-flex align-items-center gap-3">
+
+            <div class="company-icon">
+                {{ company.name|slice:":1"|upper }}
+            </div>
+
+            <div>
+                <h1 class="company-name">
+                    {{ company.name }}
+                </h1>
+
+                <p class="company-description">
+                    {{ company.description|default:"Explore company-specific placement preparation and interview resources." }}
+                </p>
+
+                {% if company.website %}
+                    <a href="{{ company.website }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="website-button">
+                        <i class="bi bi-globe2"></i>
+                        Official Company Website
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Preparation Topics -->
+    <div class="mb-4">
+        <h4 class="section-heading">
+            <i class="bi bi-journal-check text-primary me-2"></i>
+            Preparation Topics
+        </h4>
+
+        <p class="section-subtitle">
+            Strengthen your skills with company-focused preparation resources.
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        <!-- Aptitude Preparation -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="topic-card">
+
+                <div class="topic-icon aptitude-icon">
+                    <i class="bi bi-calculator"></i>
+                </div>
+
+                <h5 class="topic-title aptitude-title">
+                    Aptitude Preparation
+                </h5>
+
+                <p class="topic-description">
+                    Practice quantitative aptitude, logical reasoning
+                    and verbal ability for company assessments.
+                </p>
+
+                <hr class="topic-divider">
+
+                <div class="topic-label">
+                    Preparation Content
+                </div>
+
+                <div class="topic-content">{{ company.aptitude_topics }}</div>
+
+                <a href="{% url 'placements:company_aptitude_practice' company.id %}"
+                   class="practice-button aptitude-button">
+                    <i class="bi bi-play-circle"></i>
+                    Start Aptitude Practice
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Technical Preparation -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="topic-card">
+
+                <div class="topic-icon technical-icon">
+                    <i class="bi bi-code-slash"></i>
+                </div>
+
+                <h5 class="topic-title technical-title">
+                    Technical Preparation
+                </h5>
+
+                <p class="topic-description">
+                    Improve programming, database knowledge
+                    and computer science fundamentals.
+                </p>
+
+                <hr class="topic-divider">
+
+                <div class="topic-label">
+                    Preparation Content
+                </div>
+
+                <div class="topic-content">{{ company.technical_topics }}</div>
+
+                <a href="{% url 'placements:company_technical_practice' company.id %}"
+                   class="practice-button technical-button">
+                    <i class="bi bi-play-circle"></i>
+                    Start Technical Practice
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Interview Preparation -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="topic-card">
+
+                <div class="topic-icon interview-icon">
+                    <i class="bi bi-person-video3"></i>
+                </div>
+
+                <h5 class="topic-title interview-title">
+                    Interview Preparation
+                </h5>
+
+                <p class="topic-description">
+                    Prepare for technical discussions, project explanations
+                    and HR interview questions.
+                </p>
+
+                <hr class="topic-divider">
+
+                <div class="topic-label">
+                    Preparation Content
+                </div>
+
+                <div class="topic-content">{{ company.interview_topics }}</div>
+
+                <div class="interview-note">
+                    <i class="bi bi-lightbulb me-1"></i>
+                    Review these topics and practice explaining your
+                    projects, technical skills and experience clearly.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-action">
+
+        <a href="{% url 'placements:company_preparation' %}"
+           class="all-companies-button">
+            <i class="bi bi-buildings"></i>
+            Explore Other Companies
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <footer>
+        CampusAI &copy; 2026 · Your College Learning Assistant
+    </footer>
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

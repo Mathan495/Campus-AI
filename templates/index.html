@@ -1,0 +1,1914 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusAI | Intelligent College Assistant</title>
+    <meta name="description" content="CampusAI helps students manage academics, access AI learning assistance, study materials and placement preparation.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* =================================
+           THEME VARIABLES
+        ================================= */
+
+        :root {
+            --primary: #635bff;
+            --primary-dark: #4f46e5;
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --surface-secondary: #f7f8ff;
+            --text: #111827;
+            --muted: #64748b;
+            --border: #e7eaf2;
+            --nav-bg: rgba(255,255,255,.95);
+            --shadow: 0 15px 45px rgba(15,23,42,.08);
+            --gradient: linear-gradient(120deg,#635bff,#a855f7);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #090d1a;
+            --surface: #11182a;
+            --surface-secondary: #151e33;
+            --text: #f1f5f9;
+            --muted: #a5b1c5;
+            --border: #28344b;
+            --nav-bg: rgba(9,13,26,.96);
+            --shadow: 0 15px 45px rgba(0,0,0,.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 48px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(30px,4vw,43px);
+            line-height: 1.25;
+            letter-spacing: -1.5px;
+            margin: 13px 0;
+        }
+
+        .section-heading h2 span {
+            color: var(--primary);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =================================
+           BUTTONS
+        ================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 22px;
+            color: #fff;
+            background: var(--gradient);
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 7px 20px rgba(99,91,255,.2);
+            transition: .25s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(99,91,255,.3);
+        }
+
+        .btn-outline {
+            color: var(--text);
+            background: var(--surface);
+            border-color: var(--border);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--surface-secondary);
+            box-shadow: none;
+        }
+
+        /* =================================
+           NAVBAR
+           One shared set of links only
+        ================================= */
+
+        .navbar {
+            height: 78px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow .3s;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            width: min(1160px,90%);
+            height: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans',sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--gradient);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(99,91,255,.25);
+        }
+
+        .logo-ai {
+            color: var(--primary);
+        }
+
+        /* The only navigation menu */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links > a:not(.btn) {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            transition: color .2s;
+        }
+
+        .nav-links > a:not(.btn):hover {
+            color: var(--primary);
+        }
+
+        .login-link {
+            color: var(--text) !important;
+            font-weight: 800 !important;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(10deg);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            color: var(--text);
+            background: var(--surface-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* =================================
+           HERO SECTION
+        ================================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0 50px;
+            background:
+                radial-gradient(circle at 5% 15%,rgba(124,105,255,.15),transparent 29%),
+                radial-gradient(circle at 95% 25%,rgba(168,85,247,.10),transparent 30%),
+                var(--surface-secondary);
+        }
+
+        html[data-theme="dark"] .hero {
+            background:
+                radial-gradient(circle at 5% 15%,rgba(99,91,255,.18),transparent 29%),
+                radial-gradient(circle at 95% 25%,rgba(168,85,247,.12),transparent 30%),
+                var(--bg);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeUp .8s ease both;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 16px;
+            margin-bottom: 23px;
+            color: var(--primary-dark);
+            background: #efedff;
+            border: 1px solid #e3dfff;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        html[data-theme="dark"] .hero-tag {
+            color: #c4b5fd;
+            background: #252047;
+            border-color: #393064;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans',sans-serif;
+            font-size: clamp(43px,5vw,64px);
+            font-weight: 800;
+            line-height: 1.04;
+            letter-spacing: -3px;
+            margin: 0 0 23px;
+        }
+
+        .hero h1 span {
+            display: block;
+            margin-top: 3px;
+            background: linear-gradient(100deg,#635bff,#a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 29px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 23px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero-note i {
+            color: #16a34a;
+        }
+
+        /* =================================
+           DASHBOARD PREVIEW
+        ================================= */
+
+        .hero-visual {
+            position: relative;
+            animation: fadeUp 1s .15s ease both;
+        }
+
+        .dashboard-preview {
+            padding: 23px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header small {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-header h3 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .status {
+            padding: 7px 11px;
+            color: #15803d;
+            background: #ecfdf5;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .welcome-panel {
+            padding: 23px;
+            color: white;
+            background: linear-gradient(120deg,#4f46e5,#8069ff);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-panel small {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .welcome-panel h2 {
+            font-size: 23px;
+            margin: 5px 0;
+            font-weight: 800;
+        }
+
+        .welcome-panel p {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-stat {
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: .3s;
+        }
+
+        .dashboard-stat:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .dashboard-stat i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .dashboard-stat h3 {
+            font-size: 21px;
+            margin: 7px 0 2px;
+        }
+
+        .dashboard-stat small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .dashboard-progress {
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .progress-heading span:last-child {
+            color: var(--primary);
+        }
+
+        .progress-track {
+            height: 8px;
+            overflow: hidden;
+            background: var(--border);
+            border-radius: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 75%;
+            background: var(--gradient);
+            border-radius: 20px;
+            animation: growProgress 1.5s ease both;
+        }
+
+        .ai-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin-top: 14px;
+            background: var(--surface-secondary);
+            border-radius: 12px;
+        }
+
+        .ai-message-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: #efedff;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .ai-message strong {
+            font-size: 11px;
+        }
+
+        .ai-message p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .floating-badge {
+            position: absolute;
+            padding: 11px 15px;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-size: 11px;
+            font-weight: 800;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .badge-left {
+            left: -28px;
+            bottom: 65px;
+        }
+
+        .badge-right {
+            right: -20px;
+            top: 45px;
+            animation-delay: 1s;
+        }
+
+        /* =================================
+           HIGHLIGHTS
+        ================================= */
+
+        .highlight-strip {
+            padding: 25px 0;
+            background: var(--surface);
+            border-block: 1px solid var(--border);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .highlight-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .highlight-item i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* =================================
+           FEATURES
+        ================================= */
+
+        .features {
+            background: var(--surface-secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 29px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            background: var(--surface-secondary);
+            border-radius: 14px;
+            font-size: 23px;
+            transition: .3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            color: white;
+            background: var(--gradient);
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* =================================
+           AI SECTION
+        ================================= */
+
+        .ai-section {
+            padding: 90px 0;
+        }
+
+        .ai-wrapper {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 40px;
+            padding: 55px;
+            color: white;
+            background: linear-gradient(125deg,#111332,#312e81,#5546d9);
+            border-radius: 24px;
+        }
+
+        .ai-content .section-label {
+            color: #c4b5fd;
+        }
+
+        .ai-content h2 {
+            font-family: 'Plus Jakarta Sans',sans-serif;
+            font-size: clamp(30px,4vw,42px);
+            line-height: 1.25;
+            margin: 15px 0;
+        }
+
+        .ai-content p {
+            color: #d1d5f8;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .ai-content .btn {
+            color: #3730a3;
+            background: white;
+        }
+
+        .ai-visual {
+            display: grid;
+            place-items: center;
+        }
+
+        .ai-circle {
+            width: 185px;
+            height: 185px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            font-size: 80px;
+            animation: pulse 4s infinite;
+        }
+
+        /* =================================
+           HOW IT WORKS
+        ================================= */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            padding: 30px 25px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            transition: .3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            color: white;
+            background: var(--gradient);
+            border-radius: 15px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =================================
+           ABOUT
+        ================================= */
+
+        .about {
+            background: var(--surface-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr .9fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-content h2 {
+            font-family: 'Plus Jakarta Sans',sans-serif;
+            font-size: clamp(30px,4vw,40px);
+            line-height: 1.3;
+            margin: 14px 0;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin-bottom: 26px;
+        }
+
+        .about-list li {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 13px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .about-list i {
+            color: #16a34a;
+        }
+
+        .about-visual {
+            padding: 45px 30px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-icon {
+            width: 100px;
+            height: 100px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            color: var(--primary);
+            background: var(--surface-secondary);
+            border-radius: 24px;
+            font-size: 46px;
+        }
+
+        .about-visual h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .about-visual p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =================================
+           CTA
+        ================================= */
+
+        .cta {
+            padding: 85px 20px;
+            text-align: center;
+            background: linear-gradient(130deg,#efedff,#f6f1ff,#eef2ff);
+        }
+
+        html[data-theme="dark"] .cta {
+            background: linear-gradient(130deg,#17183a,#211b40,#172442);
+        }
+
+        .cta h2 {
+            max-width: 720px;
+            margin: 14px auto;
+            font-family: 'Plus Jakarta Sans',sans-serif;
+            font-size: clamp(29px,4vw,42px);
+            line-height: 1.3;
+        }
+
+        .cta p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        .footer {
+            padding: 55px 0 23px;
+            color: white;
+            background: #0b1020;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 40px;
+        }
+
+        .footer .logo {
+            color: white;
+        }
+
+        .footer-description {
+            max-width: 340px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 16px;
+        }
+
+        .footer h4 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 22px;
+            border-top: 1px solid #253047;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* =================================
+           ANIMATIONS
+        ================================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%,100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes growProgress {
+            from { width: 0; }
+            to { width: 75%; }
+        }
+
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =================================
+           BACK TO TOP
+        ================================= */
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--gradient);
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            z-index: 900;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* =================================
+           RESPONSIVE
+        ================================= */
+
+        @media(max-width:1000px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero-grid {
+                gap: 40px;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .navbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: grid;
+            }
+
+            .nav-container {
+                width: 90%;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 15px 5% 22px;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links > a:not(.btn) {
+                padding: 11px 0;
+            }
+
+            .nav-links .btn,
+            .nav-links .theme-toggle {
+                margin-top: 12px;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-content {
+                max-width: 650px;
+            }
+
+            .hero-visual {
+                max-width: 540px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .highlight-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .ai-wrapper {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+                text-align: center;
+            }
+
+            .ai-circle {
+                width: 150px;
+                height: 150px;
+                font-size: 65px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width:520px) {
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+                letter-spacing: -2px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .dashboard-preview {
+                padding: 15px;
+            }
+
+            .floating-badge {
+                display: none;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-item {
+                justify-content: flex-start;
+                font-size: 11px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =================================
+     NAVBAR
+================================= -->
+
+<header class="navbar" id="navbar">
+
+    <div class="nav-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">C</span>
+            <span>Campus<span class="logo-ai">AI</span></span>
+        </a>
+
+        <!-- ONE navigation menu -->
+        <nav class="nav-links" id="navLinks">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#how-it-works">How It Works</a>
+
+            <a href="#about">About</a>
+
+            <a href="{% url 'accounts:login' %}" class="login-link">
+                Login
+            </a>
+
+            <a href="{% url 'accounts:register' %}" class="btn">
+                Get Started
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <button class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch colour theme"
+                    title="Switch light and dark mode">
+                <i class="bi bi-moon-stars-fill"></i>
+            </button>
+
+        </nav>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <i class="bi bi-list"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =================================
+     HERO
+================================= -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <i class="bi bi-stars"></i>
+                Your Smart Academic Companion
+            </div>
+
+            <h1>
+                Your College Life,
+                <span>Smarter with AI.</span>
+            </h1>
+
+            <p class="hero-description">
+                Manage your academic performance, track semester results,
+                access learning materials and prepare for placements.
+                Everything you need for your college journey in one
+                intelligent platform.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'accounts:register' %}" class="btn">
+                    Get Started Free
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <a href="#features" class="btn btn-outline">
+                    Explore Features
+                    <i class="bi bi-play-circle"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <i class="bi bi-shield-check"></i>
+                Your academic and career journey in one platform.
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="floating-badge badge-left">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                Smart Learning
+            </div>
+
+            <div class="floating-badge badge-right">
+                <i class="bi bi-stars text-primary"></i>
+                AI Powered
+            </div>
+
+            <div class="dashboard-preview">
+
+                <div class="dashboard-header">
+
+                    <div>
+                        <small>STUDENT WORKSPACE</small>
+                        <h3>Academic Dashboard</h3>
+                    </div>
+
+                    <span class="status">
+                        <i class="bi bi-circle-fill"></i>
+                        Demo Preview
+                    </span>
+
+                </div>
+
+                <div class="welcome-panel">
+                    <small>Welcome to CampusAI</small>
+                    <h2>Your Learning Journey</h2>
+                    <p>Learn, monitor and improve your performance.</p>
+                </div>
+
+                <div class="dashboard-stats">
+
+                    <div class="dashboard-stat">
+                        <i class="bi bi-mortarboard"></i>
+                        <h3>08</h3>
+                        <small>Semester Tracking</small>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <i class="bi bi-journal-bookmark"></i>
+                        <h3>01</h3>
+                        <small>Academic Workspace</small>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <i class="bi bi-robot"></i>
+                        <h3>AI</h3>
+                        <small>Smart Assistance</small>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <i class="bi bi-briefcase"></i>
+                        <h3>Career</h3>
+                        <small>Placement Preparation</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-progress">
+
+                    <div class="progress-heading">
+                        <span>Student Preparation</span>
+                        <span>Demo</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="ai-message">
+
+                    <div class="ai-message-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <div>
+                        <strong>AI Study Assistant</strong>
+                        <p>Get learning support and academic guidance.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     HIGHLIGHTS
+================================= -->
+
+<section class="highlight-strip">
+
+    <div class="container highlight-grid">
+
+        <div class="highlight-item">
+            <i class="bi bi-mortarboard"></i>
+            Academic Management
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-robot"></i>
+            AI Assistance
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-book"></i>
+            Learning Resources
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-graph-up-arrow"></i>
+            Career Preparation
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FEATURES
+================================= -->
+
+<section class="features section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-label">PLATFORM FEATURES</span>
+
+            <h2>
+                Everything You Need in
+                <span>One Platform</span>
+            </h2>
+
+            <p>
+                Powerful tools designed to support your academic growth,
+                learning experience and career development.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+                <h3>Academic Tracking</h3>
+                <p>
+                    Manage semester records, subjects, internal marks,
+                    SGPA and CGPA through an organized dashboard.
+                </p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <h3>AI Chat Assistant</h3>
+                <p>
+                    Ask academic questions, understand difficult concepts
+                    and receive AI-powered study guidance.
+                </p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-bar-chart-line"></i>
+                </div>
+                <h3>Performance Analysis</h3>
+                <p>
+                    Monitor academic results, analyze subject performance
+                    and identify areas that need improvement.
+                </p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+                <h3>Study Materials</h3>
+                <p>
+                    Organize and access semester-wise notes,
+                    previous question papers and PDF resources.
+                </p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <h3>Placement Preparation</h3>
+                <p>
+                    Practice aptitude, technical MCQs, Python coding
+                    and company-specific placement questions.
+                </p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="bi bi-person-video3"></i>
+                </div>
+                <h3>AI Mock Interviews</h3>
+                <p>
+                    Practice HR and technical interviews with
+                    AI-generated questions and feedback.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     AI SECTION
+================================= -->
+
+<section class="ai-section">
+
+    <div class="container">
+
+        <div class="ai-wrapper reveal">
+
+            <div class="ai-content">
+
+                <span class="section-label">
+                    INTELLIGENT LEARNING SUPPORT
+                </span>
+
+                <h2>Meet Your AI-Powered Study Assistant</h2>
+
+                <p>
+                    Get help with academic concepts, programming questions,
+                    study planning and learning resources through
+                    the CampusAI chatbot.
+                </p>
+
+                <a href="{% url 'accounts:register' %}" class="btn">
+                    Explore CampusAI
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="ai-visual">
+                <div class="ai-circle">
+                    <i class="bi bi-robot"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     HOW IT WORKS
+================================= -->
+
+<section class="section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">GET STARTED</span>
+
+            <h2>
+                Start Your Journey in
+                <span>Three Simple Steps</span>
+            </h2>
+
+            <p>Create your account and start managing your college journey.</p>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card reveal">
+                <div class="step-number">01</div>
+                <h3>Create Your Account</h3>
+                <p>
+                    Register on CampusAI and access your personalized
+                    student workspace.
+                </p>
+            </div>
+
+            <div class="step-card reveal">
+                <div class="step-number">02</div>
+                <h3>Explore Your Workspace</h3>
+                <p>
+                    Manage academic records, explore study materials
+                    and use AI-powered learning assistance.
+                </p>
+            </div>
+
+            <div class="step-card reveal">
+                <div class="step-number">03</div>
+                <h3>Learn and Improve</h3>
+                <p>
+                    Track your progress, practice coding
+                    and prepare for placement opportunities.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     ABOUT
+================================= -->
+
+<section class="about section" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-content reveal">
+
+            <span class="section-label">ABOUT CAMPUSAI</span>
+
+            <h2>
+                Making College Life Easier with Intelligent Technology
+            </h2>
+
+            <p>
+                CampusAI is an AI-powered college assistant platform
+                designed to bring academic information, learning resources
+                and career preparation together.
+
+                It provides students with a centralized workspace
+                to manage their academic journey and develop
+                essential skills for their future careers.
+            </p>
+
+            <ul class="about-list">
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Academic records and performance tracking
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    AI-powered academic assistance
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Organized learning materials
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Placement and interview preparation
+                </li>
+
+            </ul>
+
+            <a href="{% url 'accounts:register' %}" class="btn">
+                Join CampusAI
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="about-visual reveal">
+
+            <div class="about-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <h3>Learn. Track. Improve.</h3>
+
+            <p>
+                Your journey towards academic growth
+                and career development starts here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     CTA
+================================= -->
+
+<section class="cta">
+
+    <div class="container reveal">
+
+        <span class="section-label">YOUR JOURNEY STARTS HERE</span>
+
+        <h2>Ready to Make Your College Journey Smarter?</h2>
+
+        <p>
+            Bring your academics, learning and placement preparation
+            together with CampusAI.
+        </p>
+
+        <a href="{% url 'accounts:register' %}" class="btn">
+            Create Your Free Account
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="logo">
+                    <span class="logo-icon">C</span>
+                    <span>Campus<span class="logo-ai">AI</span></span>
+                </a>
+
+                <p class="footer-description">
+                    An intelligent college assistant platform empowering
+                    students through academic management, AI learning
+                    assistance and career preparation.
+                </p>
+
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+
+                <div class="footer-links">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#about">About Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Get Started</h4>
+
+                <div class="footer-links">
+                    <a href="{% url 'accounts:login' %}">Student Login</a>
+                    <a href="{% url 'accounts:register' %}">Create Account</a>
+                    <a href="#features">Explore Features</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CampusAI. All rights reserved.</p>
+            <p>Designed to support smarter learning.</p>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+    // Theme toggle: only one button exists
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+
+        root.setAttribute("data-theme", theme);
+
+        localStorage.setItem("campusai-theme", theme);
+
+        themeToggle.innerHTML = theme === "dark"
+            ? '<i class="bi bi-sun-fill"></i>'
+            : '<i class="bi bi-moon-stars-fill"></i>';
+
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme");
+
+    setTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", function () {
+
+        const currentTheme = root.getAttribute("data-theme");
+
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+
+    });
+
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="bi bi-list"></i>';
+
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+        const open = navLinks.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", open);
+
+        menuToggle.innerHTML = open
+            ? '<i class="bi bi-x-lg"></i>'
+            : '<i class="bi bi-list"></i>';
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", function () {
+
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+
+    });
+
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries, observer) {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(element => observer.observe(element));
+
+    } else {
+
+        revealElements.forEach(element => element.classList.add("visible"));
+
+    }
+
+
+    // Back to top
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", function () {
+
+        backToTop.classList.toggle("show", window.scrollY > 400);
+
+    });
+
+    backToTop.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

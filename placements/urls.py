@@ -1,0 +1,139 @@
+from django.urls import path
+from . import views
+
+app_name = "placements"
+
+urlpatterns = [
+    path("", views.placement_dashboard, name="dashboard"),
+    path("aptitude/", views.aptitude_home, name="aptitude_home"),
+    path(
+        "aptitude/<str:category>/",
+        views.aptitude_practice,
+        name="aptitude_practice"
+    ),
+    path(
+    "technical/",
+    views.technical_home,
+    name="technical_home"
+),
+
+path(
+    "technical/<str:subject>/",
+    views.technical_practice,
+    name="technical_practice"
+),
+path(
+    "coding/",
+    views.coding_home,
+    name="coding_home"
+),
+
+path(
+    "coding/<int:problem_id>/",
+    views.coding_detail,
+    name="coding_detail"
+),
+path(
+    "coding/history/",
+    views.coding_history,
+    name="coding_history"
+),
+path(
+    "coding/progress/",
+    views.coding_progress,
+    name="coding_progress"
+),
+path(
+    "companies/",
+    views.company_preparation,
+    name="company_preparation"
+),
+path(
+    "companies/<int:company_id>/",
+    views.company_detail,
+    name="company_detail"
+),
+path(
+    "companies/<int:company_id>/aptitude/",
+    views.company_aptitude_practice,
+    name="company_aptitude_practice"
+),
+
+path(
+    "companies/<int:company_id>/technical/",
+    views.company_technical_practice,
+    name="company_technical_practice"
+),
+path(
+    "companies/performance/",
+    views.company_performance,
+    name="company_performance"
+),
+path(
+    "mock-interview/",
+    views.start_mock_interview,
+    name="mock_interview"
+),
+path(
+    "mock-interview/<int:interview_id>/",
+    views.mock_interview_room,
+    name="mock_interview_room"
+),
+
+path(
+    "mock-interview/<int:interview_id>/submit/",
+    views.submit_mock_interview_answer,
+    name="submit_mock_interview_answer"
+),
+path(
+    "mock-interview/<int:interview_id>/next/",
+    views.next_mock_interview_question,
+    name="next_mock_interview_question"
+),
+path(
+    "mock-interview/<int:interview_id>/result/",
+    views.mock_interview_result,
+    name="mock_interview_result"
+),
+path(
+    "mock-interview/history/",
+    views.mock_interview_history,
+    name="mock_interview_history"
+),
+path(
+    "mock-interview/performance/",
+    views.mock_interview_performance,
+    name="mock_interview_performance"
+),
+path(
+    "mock-interview/recommendations/",
+    views.mock_interview_recommendations,
+    name="mock_interview_recommendations"
+),
+path(
+    "preparation-overview/",
+    views.placement_preparation_overview,
+    name="placement_preparation_overview"
+),
+path(
+    "goals/",
+    views.placement_goals,
+    name="placement_goals"
+),
+path(
+    "goals/<int:goal_id>/update/",
+    views.update_goal_progress,
+    name="update_goal_progress"
+),
+path(
+    "goals/<int:goal_id>/edit/",
+    views.edit_placement_goal,
+    name="edit_placement_goal"
+),
+
+path(
+    "goals/<int:goal_id>/delete/",
+    views.delete_placement_goal,
+    name="delete_placement_goal"
+),
+] 

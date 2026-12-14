@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Technical Result | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111b2e;
+            --card: #162238;
+            --border: #263650;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --green: #22c55e;
+            --red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #101a2d;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        .theme-btn {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px 18px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .result-card {
+            background: linear-gradient(125deg, #30205f, #5533a5, #43318b);
+            border: 1px solid rgba(167, 139, 250, .25);
+            border-radius: 19px;
+            padding: 32px 25px;
+            text-align: center;
+            margin-bottom: 23px;
+        }
+
+        .result-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 25px;
+        }
+
+        .result-card h1 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .result-subtitle {
+            color: #e0d7ff;
+            font-size: 13px;
+        }
+
+        .score-value {
+            font-size: clamp(48px, 9vw, 65px);
+            line-height: 1.2;
+            font-weight: 800;
+            color: white;
+            margin: 18px 0 8px;
+        }
+
+        .score-label {
+            display: inline-block;
+            background: rgba(255,255,255,.14);
+            color: white;
+            border-radius: 30px;
+            padding: 6px 13px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .result-description {
+            color: #e0d7ff;
+            font-size: 13px;
+            margin: 13px 0 20px;
+        }
+
+        .practice-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #5533a5;
+            text-decoration: none;
+            border-radius: 9px;
+            padding: 11px 19px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .practice-btn:hover {
+            background: #ede9fe;
+            color: #43218b;
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px;
+        }
+
+        .stat-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .correct-icon {
+            background: rgba(34,197,94,.13);
+            color: #4ade80;
+        }
+
+        .total-icon {
+            background: rgba(139,92,246,.16);
+            color: #c4b5fd;
+        }
+
+        .stat-value {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .review-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border-color .2s;
+        }
+
+        .review-card.correct {
+            border-left: 3px solid var(--green);
+        }
+
+        .review-card.incorrect {
+            border-left: 3px solid var(--red);
+        }
+
+        .question-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .question-number {
+            min-width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(139,92,246,.17);
+            color: #c4b5fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .question-text {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.6;
+            margin: 4px 0 0;
+        }
+
+        .answer-box {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .answer-item {
+            background: #101a2d;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-size: 12px;
+        }
+
+        .answer-item small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .answer-item strong {
+            color: #e2e8f0;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .answer-item.correct-answer {
+            border-color: rgba(34,197,94,.35);
+        }
+
+        .answer-item.correct-answer strong {
+            color: #4ade80;
+        }
+
+        .answer-item.wrong-answer {
+            border-color: rgba(239,68,68,.35);
+        }
+
+        .answer-item.wrong-answer strong {
+            color: #f87171;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 30px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .status-correct {
+            background: rgba(34,197,94,.13);
+            color: #4ade80;
+        }
+
+        .status-incorrect {
+            background: rgba(239,68,68,.13);
+            color: #f87171;
+        }
+
+        .explanation {
+            background: rgba(148,163,184,.07);
+            border-radius: 9px;
+            padding: 12px 14px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .explanation i {
+            color: var(--primary-light);
+            margin-right: 5px;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state i {
+            color: var(--primary-light);
+            font-size: 34px;
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: #ffffff;
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .back-link:hover {
+            color: #6d45d5;
+        }
+
+        body.light-theme .question-text {
+            color: #172033;
+        }
+
+        body.light-theme .answer-item {
+            background: #f8fafc;
+        }
+
+        body.light-theme .answer-item strong {
+            color: #334155;
+        }
+
+        body.light-theme .answer-item.correct-answer strong {
+            color: #15803d;
+        }
+
+        body.light-theme .answer-item.wrong-answer strong {
+            color: #b91c1c;
+        }
+
+        body.light-theme .explanation {
+            background: #f1f5f9;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding-top: 23px;
+            }
+
+            .result-card {
+                padding: 27px 18px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .review-card {
+                padding: 16px;
+            }
+
+            .answer-box {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            Campus<span>AI</span>
+        </a>
+
+        <button class="theme-btn" id="themeToggle" type="button"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<main class="main-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:technical_home' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Technical Subjects
+    </a>
+
+    <!-- Result Summary -->
+    <section class="result-card">
+
+        <div class="result-icon">
+            <i class="bi bi-trophy-fill"></i>
+        </div>
+
+        <h1>Technical Test Result</h1>
+
+        <p class="result-subtitle mb-0">
+            Here is a summary of your technical test performance.
+        </p>
+
+        <div class="score-value">{{ score }}%</div>
+
+        <span class="score-label">
+            <i class="bi bi-graph-up-arrow me-1"></i>
+            YOUR SCORE
+        </span>
+
+        <p class="result-description">
+            You answered {{ correct_count }} out of {{ total }} questions correctly.
+        </p>
+
+        <a href="{% url 'placements:technical_home' %}" class="practice-btn">
+            <i class="bi bi-arrow-repeat"></i>
+            Practice Again
+        </a>
+
+    </section>
+
+    <!-- Performance Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon correct-icon">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+
+            <div class="stat-value">{{ correct_count }}</div>
+            <div class="stat-label">Correct Answers</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon total-icon">
+                <i class="bi bi-clipboard-check-fill"></i>
+            </div>
+
+            <div class="stat-value">{{ total }}</div>
+            <div class="stat-label">Total Questions</div>
+        </div>
+
+    </section>
+
+    <!-- Answer Review -->
+    <section>
+
+        <div class="section-heading">
+            <h2>
+                <i class="bi bi-journal-check me-2" style="color:#a78bfa;"></i>
+                Answer Review
+            </h2>
+
+            <span>Review your answers and explanations</span>
+        </div>
+
+        {% for item in results %}
+
+        <article class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+
+            <div class="question-row">
+
+                <div class="question-number">
+                    {{ forloop.counter }}
+                </div>
+
+                <h3 class="question-text">
+                    {{ item.question.question }}
+                </h3>
+
+            </div>
+
+            <div class="answer-box">
+
+                <div class="answer-item {% if not item.is_correct and item.selected %}wrong-answer{% endif %}">
+                    <small>Your Answer</small>
+
+                    <strong>
+                        {% if item.selected %}
+                            {{ item.selected }}
+                        {% else %}
+                            Not answered
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="answer-item correct-answer">
+                    <small>Correct Answer</small>
+                    <strong>{{ item.question.correct_answer }}</strong>
+                </div>
+
+            </div>
+
+            {% if item.is_correct %}
+
+                <span class="status-badge status-correct">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Correct Answer
+                </span>
+
+            {% else %}
+
+                <span class="status-badge status-incorrect">
+                    <i class="bi bi-x-circle-fill"></i>
+                    Incorrect Answer
+                </span>
+
+            {% endif %}
+
+            {% if item.question.explanation %}
+            <p class="explanation">
+                <i class="bi bi-lightbulb-fill"></i>
+                <strong>Explanation:</strong>
+                {{ item.question.explanation }}
+            </p>
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <i class="bi bi-journal-x"></i>
+            <h3>No Answer Review Available</h3>
+            <p>There are no answers to display.</p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

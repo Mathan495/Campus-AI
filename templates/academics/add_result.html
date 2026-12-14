@@ -1,0 +1,1233 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Academic Results | CampusAI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        /* =====================================
+           THEME VARIABLES
+        ===================================== */
+
+        :root {
+            --primary: #635bff;
+            --primary-dark: #4f46e5;
+            --background: #f7f8fc;
+            --surface: #ffffff;
+            --surface-soft: #f2f3ff;
+            --text: #172033;
+            --muted: #718096;
+            --border: #e5e9f2;
+            --success-bg: #ecfdf5;
+            --success-text: #047857;
+            --error-bg: #fef2f2;
+            --error-text: #dc2626;
+            --shadow: 0 8px 28px rgba(15, 23, 42, .05);
+            --gradient: linear-gradient(120deg, #635bff, #9b5cf6);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --background: #0b1020;
+            --surface: #131c30;
+            --surface-soft: #1a2540;
+            --text: #f1f5f9;
+            --muted: #9baac0;
+            --border: #293650;
+            --success-bg: #10372e;
+            --success-text: #6ee7b7;
+            --error-bg: #451d28;
+            --error-text: #fca5a5;
+            --shadow: 0 8px 28px rgba(0, 0, 0, .18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           NAVBAR
+        ===================================== */
+
+        .navbar {
+            width: 100%;
+            height: 75px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--gradient);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(99, 91, 255, .25);
+        }
+
+        .logo-ai {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(10deg);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            color: white;
+            background: var(--gradient);
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(99, 91, 255, .25);
+        }
+
+        .btn-outline {
+            color: var(--primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            color: white;
+            background: var(--gradient);
+        }
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .container {
+            width: min(900px, 90%);
+            margin: auto;
+            padding: 38px 0 65px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb i:first-child {
+            color: var(--primary);
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .page-header {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 32px;
+            margin-bottom: 25px;
+            color: white;
+            background: linear-gradient(120deg, #4338ca, #635bff, #9562f5);
+            border-radius: 19px;
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: 55px;
+            top: -150px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-label {
+            color: #ddd6fe;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .header-content h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(25px, 4vw, 34px);
+            margin: 9px 0;
+        }
+
+        .header-content p {
+            max-width: 530px;
+            color: #e0e7ff;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .header-icon {
+            position: relative;
+            z-index: 1;
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: rgba(255, 255, 255, .15);
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 20px;
+            font-size: 35px;
+        }
+
+        /* =====================================
+           FORM CARDS
+        ===================================== */
+
+        .form-card {
+            padding: 28px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+            animation: fadeUp .6s ease both;
+        }
+
+        .form-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .heading-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            background: var(--surface-soft);
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .form-card-heading h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .form-card-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* =====================================
+           FORM INPUTS
+        ===================================== */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .form-control,
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            transition: .25s;
+        }
+
+        .input-wrapper .form-control {
+            padding-left: 43px;
+        }
+
+        .form-control:focus,
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 91, 255, .10);
+        }
+
+        .form-control::placeholder {
+            color: var(--muted);
+        }
+
+        .field-help {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        /* =====================================
+           SEMESTER SELECTION
+        ===================================== */
+
+        .semester-card {
+            padding: 22px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .semester-card .form-card-heading {
+            margin-bottom: 18px;
+        }
+
+        .semester-select-wrapper {
+            position: relative;
+        }
+
+        .semester-select-wrapper select {
+            padding-left: 43px;
+            appearance: auto;
+        }
+
+        /* =====================================
+           CREDIT DISPLAY
+        ===================================== */
+
+        .credit-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px;
+            margin-bottom: 23px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .credit-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .credit-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: var(--surface);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .credit-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .credit-info p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .credit-value {
+            padding: 8px 13px;
+            color: var(--primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* =====================================
+           ALERTS AND ERRORS
+        ===================================== */
+
+        .message-list {
+            margin-bottom: 20px;
+        }
+
+        .message-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            color: var(--success-text);
+            background: var(--success-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .error-text {
+            color: var(--error-text);
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .error-list {
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            color: var(--error-text);
+            background: var(--error-bg);
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .error-list ul {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+
+        /* =====================================
+           FORM ACTIONS
+        ===================================== */
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-actions .btn {
+            min-height: 45px;
+            padding: 12px 20px;
+        }
+
+        /* =====================================
+           INFORMATION NOTE
+        ===================================== */
+
+        .info-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px;
+            margin-top: 22px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .info-note i {
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .info-note p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .info-note strong {
+            color: var(--text);
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 22px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* =====================================
+           ANIMATION
+        ===================================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(17px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                height: 68px;
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .logo-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            .container {
+                width: 92%;
+                padding-top: 25px;
+            }
+
+            .page-header {
+                padding: 25px 20px;
+            }
+
+            .header-icon {
+                display: none;
+            }
+
+            .header-content h1 {
+                font-size: 25px;
+            }
+
+            .form-card,
+            .semester-card {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+
+            .credit-display {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<header class="navbar">
+
+    <a href="{% url 'accounts:dashboard' %}" class="logo">
+
+        <span class="logo-icon">C</span>
+
+        <span>Campus<span class="logo-ai">AI</span></span>
+
+    </a>
+
+
+    <div class="nav-actions">
+
+        <button type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle dark mode">
+
+            <i class="bi bi-moon-stars-fill"></i>
+
+        </button>
+
+
+        <a href="{% url 'academics:dashboard' %}" class="btn btn-outline">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Academic Dashboard
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main class="container">
+
+
+    <!-- Breadcrumb -->
+
+    <div class="breadcrumb">
+
+        <i class="bi bi-house-door"></i>
+
+        <span>Dashboard</span>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Academic Management</span>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Add Results</span>
+
+    </div>
+
+
+
+    <!-- Header -->
+
+    <section class="page-header">
+
+        <div class="header-content">
+
+            <span class="header-label">
+                ACADEMIC MANAGEMENT
+            </span>
+
+            <h1>Add Semester Results</h1>
+
+            <p>
+                Enter your university examination marks,
+                select official grades and manage your academic records.
+            </p>
+
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-journal-plus"></i>
+        </div>
+
+    </section>
+
+
+
+    <!-- Django Messages -->
+
+    {% if messages %}
+
+        <div class="message-list">
+
+            {% for message in messages %}
+
+                <div class="message-box">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>{{ message }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- =================================
+         SEMESTER SELECTION
+    ================================= -->
+
+    <section class="semester-card">
+
+        <div class="form-card-heading">
+
+            <div class="heading-icon">
+                <i class="bi bi-calendar3"></i>
+            </div>
+
+            <div>
+
+                <h2>Select Academic Semester</h2>
+
+                <p>Choose the semester for which you want to add results.</p>
+
+            </div>
+
+        </div>
+
+
+        <form method="GET"
+              action="{% url 'academics:add_result' %}">
+
+            <div class="form-group" style="margin-bottom:0;">
+
+                <label for="semester-select">
+                    Semester <span class="required">*</span>
+                </label>
+
+                <div class="input-wrapper semester-select-wrapper">
+
+                    <i class="bi bi-mortarboard input-icon"></i>
+
+                    <select
+                        id="semester-select"
+                        name="semester"
+                        class="form-control"
+                        onchange="this.form.submit()"
+                        required>
+
+                        {% for value, label in semester_choices %}
+
+                            <option value="{{ value }}"
+                                {% if selected_semester == value %}
+                                    selected
+                                {% endif %}>
+
+                                {{ label }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <p class="field-help">
+                    Changing the semester reloads the result-entry form.
+                </p>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =================================
+         RESULT ENTRY FORM
+    ================================= -->
+
+    <section class="form-card">
+
+        <div class="form-card-heading">
+
+            <div class="heading-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div>
+
+                <h2>Subject Result Details</h2>
+
+                <p>Complete the following fields to save your result.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <form method="POST"
+              action="{% url 'academics:add_result' %}?semester={{ selected_semester }}">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="semester"
+                value="{{ selected_semester }}">
+
+
+
+            <!-- Subject -->
+
+            <div class="form-group">
+
+                <label for="id_subject">
+                    Select Subject <span class="required">*</span>
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="bi bi-book input-icon"></i>
+
+                    {{ form.subject }}
+
+                </div>
+
+                {% for error in form.subject.errors %}
+
+                    <div class="error-text">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+                <p class="field-help">
+                    Select a subject belonging to the chosen semester.
+                </p>
+
+            </div>
+
+
+
+            <!-- Subject Credits -->
+
+            <div class="credit-display">
+
+                <div class="credit-info">
+
+                    <div class="credit-icon">
+                        <i class="bi bi-award"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>Subject Credit Information</strong>
+
+                        <p>Automatically updated when you select a subject.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="credit-value" id="credit-value">
+
+                    Select a subject
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Marks -->
+
+            <div class="form-group">
+
+                <label for="id_marks">
+                    Examination Marks <span class="required">*</span>
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="bi bi-pencil input-icon"></i>
+
+                    {{ form.marks }}
+
+                </div>
+
+                {% for error in form.marks.errors %}
+
+                    <div class="error-text">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+                <p class="field-help">
+                    Enter your examination marks according to your university's marking scheme.
+                </p>
+
+            </div>
+
+
+
+            <!-- Grade -->
+
+            <div class="form-group">
+
+                <label for="id_grade">
+                    Official University Grade <span class="required">*</span>
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="bi bi-patch-check input-icon"></i>
+
+                    {{ form.grade }}
+
+                </div>
+
+                {% for error in form.grade.errors %}
+
+                    <div class="error-text">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+                <p class="field-help">
+                    Select the official grade awarded by your university.
+                </p>
+
+            </div>
+
+
+
+            <!-- Non-field errors -->
+
+            {% if form.non_field_errors %}
+
+                <div class="error-list">
+
+                    <strong>
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Please correct the following errors:
+                    </strong>
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- Form Actions -->
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    Save Academic Result
+
+                </button>
+
+
+                <a href="{% url 'academics:dashboard' %}"
+                   class="btn btn-outline">
+
+                    <i class="bi bi-x-circle"></i>
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- Information Note -->
+
+        <div class="info-note">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            <p>
+
+                <strong>Important:</strong>
+
+                Enter the marks and official grade exactly as shown
+                in your university examination results.
+                Verify the selected subject before saving.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <span>© 2026 CampusAI. All rights reserved.</span>
+
+        <span>Empowering students through intelligent learning.</span>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- =====================================
+     SUBJECT CREDIT DATA
+===================================== -->
+
+{{ subject_options|json_script:"subject-data" }}
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+    // =================================
+    // DARK / LIGHT THEME
+    // =================================
+
+    const root = document.documentElement;
+
+    const themeToggle = document.getElementById("themeToggle");
+
+
+    function applyTheme(theme) {
+
+        root.setAttribute("data-theme", theme);
+
+        localStorage.setItem("campusai-result-theme", theme);
+
+        themeToggle.innerHTML = theme === "dark"
+            ? '<i class="bi bi-sun-fill"></i>'
+            : '<i class="bi bi-moon-stars-fill"></i>';
+
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+    }
+
+
+    const savedTheme = localStorage.getItem("campusai-result-theme");
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+
+    themeToggle.addEventListener("click", function () {
+
+        const currentTheme = root.getAttribute("data-theme");
+
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+
+    });
+
+
+
+    // =================================
+    // AUTOMATIC SUBJECT CREDIT DISPLAY
+    // =================================
+
+    const subjectDataElement = document.getElementById("subject-data");
+
+    const subjectSelect = document.getElementById("id_subject");
+
+    const creditValue = document.getElementById("credit-value");
+
+
+    let subjectData = [];
+
+    try {
+
+        subjectData = JSON.parse(subjectDataElement.textContent);
+
+    } catch (error) {
+
+        console.error("Unable to load subject information:", error);
+
+    }
+
+
+    function updateSubjectCredits() {
+
+        const selectedId = subjectSelect ? subjectSelect.value : "";
+
+        const selectedSubject = subjectData.find(
+            subject => String(subject.id) === String(selectedId)
+        );
+
+
+        if (selectedSubject) {
+
+            creditValue.textContent =
+                selectedSubject.credits + " Credits";
+
+        } else {
+
+            creditValue.textContent = "Select a subject";
+
+        }
+
+    }
+
+
+    if (subjectSelect && creditValue) {
+
+        subjectSelect.addEventListener(
+            "change",
+            updateSubjectCredits
+        );
+
+        updateSubjectCredits();
+
+    }
+
+</script>
+
+
+</body>
+</html>

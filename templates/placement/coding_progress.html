@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Coding Progress | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #141c30;
+            --surface-light: #1a2540;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(11,16,32,.95);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--purple-light);
+        }
+
+        .page-container {
+            max-width: 1120px;
+            margin: auto;
+            padding: 30px 20px 55px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: var(--purple-light);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 30px;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #5126a8, #7044d5 55%, #4338ca);
+            margin-bottom: 25px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            right: 8%;
+            top: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(23px, 4vw, 30px);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #e9ddff;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .hero-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .stat-card, .content-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            height: 100%;
+            transition: .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167,139,250,.4);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .icon-purple { background: rgba(139,92,246,.16); color: #b69aff; }
+        .icon-green { background: rgba(34,197,94,.13); color: #4ade80; }
+        .icon-yellow { background: rgba(245,158,11,.13); color: #fbbf24; }
+        .icon-blue { background: rgba(59,130,246,.14); color: #60a5fa; }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .stat-caption {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .content-card {
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .difficulty-item {
+            margin-bottom: 25px;
+        }
+
+        .difficulty-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .difficulty-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 11px;
+        }
+
+        .difficulty-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .difficulty-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .progress {
+            height: 9px;
+            border-radius: 20px;
+            background: var(--surface-light);
+        }
+
+        .progress-bar {
+            border-radius: 20px;
+            min-width: 0;
+        }
+
+        .easy-bar { background: #22c55e; }
+        .medium-bar { background: #f59e0b; }
+        .hard-bar { background: #ef4444; }
+
+        .solved-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px 19px;
+            background: rgba(34,197,94,.08);
+            border: 1px solid rgba(34,197,94,.18);
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .solved-summary span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .solved-summary strong {
+            color: #4ade80;
+            font-size: 23px;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-history {
+            background: var(--purple);
+            border: 1px solid var(--purple);
+            color: white;
+            border-radius: 9px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .btn-history:hover {
+            background: #7c3aed;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-problems {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 9px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-problems:hover {
+            background: #253253;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            padding-top: 35px;
+        }
+
+        /* Light theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --surface-light: #edf0f7;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255,255,255,.96);
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .progress {
+            background: #e8edf5;
+        }
+
+        body.light-theme .btn-problems {
+            background: #edf0f7;
+            color: #172033;
+        }
+
+        body.light-theme .btn-problems:hover {
+            background: #e0e7f2;
+            color: #172033;
+        }
+
+        body.light-theme .solved-summary {
+            background: #f0fdf4;
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                padding: 22px 14px 40px;
+            }
+
+            .hero {
+                padding: 23px 20px;
+            }
+
+            .hero-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+
+            .content-card {
+                padding: 19px;
+            }
+
+            .action-row {
+                flex-direction: column;
+            }
+
+            .action-row a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            <i class="bi bi-mortarboard-fill"></i> Campus<span>AI</span>
+        </a>
+
+        <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                id="themeToggle" type="button" aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <a href="{% url 'placements:coding_home' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i> Back to Coding Problems
+    </a>
+
+    <section class="hero">
+        <div class="hero-content d-flex align-items-center justify-content-between gap-3">
+            <div>
+                <h1>Coding Progress Dashboard</h1>
+                <p>Track your Python practice, monitor performance and improve your coding skills.</p>
+            </div>
+            <div class="hero-icon d-none d-sm-flex">
+                <i class="bi bi-code-slash"></i>
+            </div>
+        </div>
+    </section>
+
+    <h5 class="section-heading">
+        <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+        Performance Overview
+    </h5>
+
+    <div class="row g-3">
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Submissions</span>
+                    <div class="stat-icon icon-purple">
+                        <i class="bi bi-file-earmark-code"></i>
+                    </div>
+                </div>
+                <div class="stat-number">{{ total_submissions }}</div>
+                <div class="stat-caption">All coding attempts</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Accepted</span>
+                    <div class="stat-icon icon-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-number text-success">{{ accepted_submissions }}</div>
+                <div class="stat-caption">Successful submissions</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Wrong Answers</span>
+                    <div class="stat-icon icon-yellow">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-number text-warning">{{ wrong_submissions }}</div>
+                <div class="stat-caption">Attempts to improve</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Acceptance Rate</span>
+                    <div class="stat-icon icon-blue">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                </div>
+                <div class="stat-number text-primary">{{ acceptance_rate }}%</div>
+                <div class="stat-caption">Submission success rate</div>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="content-card">
+
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+            <div>
+                <h5 class="section-heading mb-1">Difficulty-wise Progress</h5>
+                <p class="text-secondary small mb-0">Problems solved by difficulty level</p>
+            </div>
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                <i class="bi bi-trophy me-1"></i> Your Progress
+            </span>
+        </div>
+
+        <div class="difficulty-item">
+            <div class="difficulty-heading">
+                <span class="difficulty-name">
+                    <i class="bi bi-circle-fill text-success me-2" style="font-size:8px;"></i>
+                    Easy Problems
+                </span>
+                <span class="difficulty-count">
+                    <strong>{{ easy_solved }}</strong> solved
+                </span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar easy-bar"
+                     role="progressbar"
+                     style="width: {% widthratio easy_solved 20 100 %}%"
+                     aria-valuenow="{{ easy_solved }}"
+                     aria-valuemin="0"
+                     aria-valuemax="20">
+                </div>
+            </div>
+        </div>
+
+        <div class="difficulty-item">
+            <div class="difficulty-heading">
+                <span class="difficulty-name">
+                    <i class="bi bi-circle-fill text-warning me-2" style="font-size:8px;"></i>
+                    Medium Problems
+                </span>
+                <span class="difficulty-count">
+                    <strong>{{ medium_solved }}</strong> solved
+                </span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar medium-bar"
+                     role="progressbar"
+                     style="width: {% widthratio medium_solved 20 100 %}%"
+                     aria-valuenow="{{ medium_solved }}"
+                     aria-valuemin="0"
+                     aria-valuemax="20">
+                </div>
+            </div>
+        </div>
+
+        <div class="difficulty-item">
+            <div class="difficulty-heading">
+                <span class="difficulty-name">
+                    <i class="bi bi-circle-fill text-danger me-2" style="font-size:8px;"></i>
+                    Hard Problems
+                </span>
+                <span class="difficulty-count">
+                    <strong>{{ hard_solved }}</strong> solved
+                </span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar hard-bar"
+                     role="progressbar"
+                     style="width: {% widthratio hard_solved 20 100 %}%"
+                     aria-valuenow="{{ hard_solved }}"
+                     aria-valuemin="0"
+                     aria-valuemax="20">
+                </div>
+            </div>
+        </div>
+
+        <div class="solved-summary">
+            <div>
+                <div class="fw-bold mb-1">Total Unique Problems Solved</div>
+                <span>Your completed coding challenges</span>
+            </div>
+            <strong>{{ total_solved }}</strong>
+        </div>
+
+    </section>
+
+    <div class="action-row">
+        <a href="{% url 'placements:coding_home' %}" class="btn-problems">
+            <i class="bi bi-code-square me-1"></i> Practice Problems
+        </a>
+
+        <a href="{% url 'placements:coding_history' %}" class="btn-history">
+            <i class="bi bi-clock-history me-1"></i> View Submission History
+            <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <footer>
+        CampusAI &copy; 2026 · Your College Learning Assistant
+    </footer>
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

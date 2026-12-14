@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ problem.title }} | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111b2e;
+            --card: #162238;
+            --border: #263650;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --editor: #090f1c;
+            --green: #22c55e;
+            --red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #101a2d;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        .theme-btn {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Layout */
+
+        .main-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 18px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* Problem Header */
+
+        .problem-header {
+            background: linear-gradient(120deg, #30205f, #5533a5, #43318b);
+            border: 1px solid rgba(167,139,250,.25);
+            border-radius: 17px;
+            padding: 24px 27px;
+            margin-bottom: 23px;
+        }
+
+        .header-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,.13);
+            color: #e9ddff;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .problem-header h1 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .difficulty {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 6px 11px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(255,255,255,.14);
+            color: white;
+        }
+
+        /* Panels */
+
+        .content-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .heading-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: rgba(139,92,246,.15);
+            color: var(--primary-light);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 20px 0 9px;
+            color: var(--text);
+        }
+
+        .section-text {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .sample-block {
+            position: relative;
+            background: var(--editor);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 9px;
+        }
+
+        .sample-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,.04);
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        pre {
+            color: #cbd5e1;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            padding: 15px;
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            overflow-x: auto;
+        }
+
+        /* Code Editor */
+
+        .editor-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 16px 19px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .editor-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .python-icon {
+            width: 33px;
+            height: 33px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: rgba(139,92,246,.15);
+            color: #c4b5fd;
+            font-size: 17px;
+        }
+
+        .language-tag {
+            background: rgba(139,92,246,.15);
+            color: #c4b5fd;
+            border: 1px solid rgba(139,92,246,.25);
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .editor-info {
+            padding: 11px 19px;
+            background: var(--editor);
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .editor-body {
+            background: var(--editor);
+            padding: 17px;
+        }
+
+        .code-editor {
+            display: block;
+            width: 100%;
+            min-height: 320px;
+            resize: vertical;
+            outline: none;
+            border: 1px solid #263650;
+            border-radius: 9px;
+            background: #090f1c;
+            color: #d8b4fe;
+            padding: 18px;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            tab-size: 4;
+        }
+
+        .code-editor::placeholder {
+            color: #64748b;
+        }
+
+        .code-editor:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139,92,246,.12);
+        }
+
+        .editor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 15px 19px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .editor-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .run-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #8b5cf6, #6d45d5);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 21px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .run-btn:hover {
+            background: linear-gradient(135deg, #9b70ff, #7955e5);
+            transform: translateY(-1px);
+        }
+
+        /* Django Messages */
+
+        .message-alert {
+            border-radius: 10px;
+            padding: 13px 15px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Execution Results */
+
+        .result-heading {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .result-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 11px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .result-banner i {
+            font-size: 21px;
+        }
+
+        .result-success {
+            background: rgba(34,197,94,.12);
+            border: 1px solid rgba(34,197,94,.3);
+            color: #4ade80;
+        }
+
+        .result-error {
+            background: rgba(239,68,68,.12);
+            border: 1px solid rgba(239,68,68,.3);
+            color: #f87171;
+        }
+
+        .result-warning {
+            background: rgba(245,158,11,.12);
+            border: 1px solid rgba(245,158,11,.3);
+            color: #fbbf24;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 16px;
+        }
+
+        .stat-label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .passed-value {
+            color: #4ade80;
+        }
+
+        .failed-value {
+            color: #f87171;
+        }
+
+        .test-heading {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .test-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow: hidden;
+            margin-bottom: 13px;
+        }
+
+        .test-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .test-card-header h6 {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .test-status {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 30px;
+        }
+
+        .test-passed {
+            color: #4ade80;
+            background: rgba(34,197,94,.13);
+        }
+
+        .test-failed {
+            color: #f87171;
+            background: rgba(239,68,68,.13);
+        }
+
+        .test-card-body {
+            padding: 16px;
+        }
+
+        .output-title {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            margin: 12px 0 6px;
+        }
+
+        .output-title:first-child {
+            margin-top: 0;
+        }
+
+        .output-block {
+            background: var(--editor);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .output-block pre {
+            font-size: 11px;
+        }
+
+        .execution-time {
+            display: inline-block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 11px;
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Light Theme */
+
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+            --editor: #101827;
+        }
+
+        body.light-theme .navbar {
+            background: #ffffff;
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .back-link:hover {
+            color: #6d45d5;
+        }
+
+        body.light-theme .section-text {
+            color: #64748b;
+        }
+
+        body.light-theme .panel-heading,
+        body.light-theme .section-title {
+            color: #172033;
+        }
+
+        @media (max-width: 650px) {
+            .main-container {
+                padding-top: 22px;
+            }
+
+            .problem-header {
+                padding: 21px;
+            }
+
+            .problem-header h1 {
+                font-size: 20px;
+            }
+
+            .content-panel {
+                padding: 17px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .editor-body {
+                padding: 11px;
+            }
+
+            .code-editor {
+                min-height: 260px;
+                font-size: 12px;
+            }
+
+            .editor-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .run-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            Campus<span>AI</span>
+        </a>
+
+        <button class="theme-btn" id="themeToggle" type="button"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<main class="main-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:coding_home' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Coding Problems
+    </a>
+
+    <!-- Problem Header -->
+    <section class="problem-header">
+
+        <span class="header-label">
+            <i class="bi bi-code-slash"></i>
+            Python Coding Challenge
+        </span>
+
+        <h1>{{ problem.title }}</h1>
+
+        <span class="difficulty">
+            <i class="bi bi-bar-chart-fill me-1"></i>
+            {{ problem.get_difficulty_display }}
+        </span>
+
+    </section>
+
+    <!-- Django Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert message-alert
+                {% if message.tags == 'error' %}
+                    alert-danger
+                {% elif message.tags == 'success' %}
+                    alert-success
+                {% elif message.tags == 'warning' %}
+                    alert-warning
+                {% else %}
+                    alert-info
+                {% endif %}">
+                <i class="bi bi-info-circle me-2"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Problem Description -->
+    <section class="content-panel">
+
+        <h2 class="panel-heading">
+            <span class="heading-icon">
+                <i class="bi bi-file-text"></i>
+            </span>
+            Problem Description
+        </h2>
+
+        <p class="section-text">
+            {{ problem.description|linebreaksbr }}
+        </p>
+
+        <h3 class="section-title">
+            <i class="bi bi-box-arrow-in-right me-2" style="color:#a78bfa;"></i>
+            Input Format
+        </h3>
+
+        <p class="section-text">
+            {{ problem.input_format|linebreaksbr }}
+        </p>
+
+        <h3 class="section-title">
+            <i class="bi bi-box-arrow-right me-2" style="color:#a78bfa;"></i>
+            Output Format
+        </h3>
+
+        <p class="section-text">
+            {{ problem.output_format|linebreaksbr }}
+        </p>
+
+        <h3 class="section-title">
+            <i class="bi bi-shield-check me-2" style="color:#a78bfa;"></i>
+            Constraints
+        </h3>
+
+        <p class="section-text">
+            {{ problem.constraints|linebreaksbr }}
+        </p>
+
+        <!-- Sample Input -->
+        <h3 class="section-title">Sample Input</h3>
+
+        <div class="sample-block">
+            <div class="sample-label">
+                <i class="bi bi-terminal"></i>
+                Input
+            </div>
+            <pre>{{ problem.sample_input }}</pre>
+        </div>
+
+        <!-- Sample Output -->
+        <h3 class="section-title">Sample Output</h3>
+
+        <div class="sample-block">
+            <div class="sample-label">
+                <i class="bi bi-check2-circle"></i>
+                Expected Output
+            </div>
+            <pre>{{ problem.sample_output }}</pre>
+        </div>
+
+    </section>
+
+    <!-- Python Code Editor -->
+    <section class="editor-panel">
+
+        <div class="editor-header">
+
+            <h2 class="editor-title">
+                <span class="python-icon">
+                    <i class="bi bi-code-square"></i>
+                </span>
+                Python Code Editor
+            </h2>
+
+            <span class="language-tag">
+                <i class="bi bi-filetype-py me-1"></i>
+                Python 3
+            </span>
+
+        </div>
+
+        <div class="editor-info">
+            <i class="bi bi-info-circle me-1"></i>
+            Write your solution in Python and submit it to execute the test cases.
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="editor-body">
+
+                <label class="form-label fw-semibold small mb-2">
+                    Your Solution
+                </label>
+
+                <textarea
+                    name="source_code"
+                    id="sourceCode"
+                    class="code-editor"
+                    rows="14"
+                    maxlength="50000"
+                    placeholder="# Write your Python code here..."
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="editor-footer">
+
+                <p class="editor-note">
+                    <i class="bi bi-lightbulb me-1"></i>
+                    Check your code before submitting.
+                </p>
+
+                <button type="submit" class="run-btn">
+                    <i class="bi bi-play-fill"></i>
+                    Run Code
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Execution Results -->
+    {% if execution_result %}
+
+    <section class="content-panel">
+
+        <h2 class="result-heading">
+            <i class="bi bi-clipboard2-check me-2" style="color:#a78bfa;"></i>
+            Submission Results
+        </h2>
+
+        <!-- Overall Status -->
+        {% if execution_result.all_passed %}
+
+            <div class="result-banner result-success">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                    <strong>Accepted!</strong>
+                    <div>All test cases passed successfully.</div>
+                </div>
+            </div>
+
+        {% elif execution_result.submission_status == "error" %}
+
+            <div class="result-banner result-error">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <div>
+                    <strong>Execution Error</strong>
+                    <div>Your code encountered a compilation or runtime error.</div>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="result-banner result-warning">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div>
+                    <strong>Wrong Answer</strong>
+                    <div>Some test cases did not pass. Review your solution and try again.</div>
+                </div>
+            </div>
+
+        {% endif %}
+
+        <!-- Execution Statistics -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Total Test Cases</span>
+                <h3 class="stat-value">{{ execution_result.total }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Passed</span>
+                <h3 class="stat-value passed-value">
+                    {{ execution_result.passed }}
+                </h3>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Not Passed</span>
+                <h3 class="stat-value failed-value">
+                    {{ execution_result.failed }}
+                </h3>
+            </div>
+
+        </div>
+
+        <!-- Individual Test Cases -->
+        <h3 class="test-heading">
+            <i class="bi bi-list-check me-2" style="color:#a78bfa;"></i>
+            Test Case Details
+        </h3>
+
+        {% for item in execution_result.results %}
+
+        <article class="test-card">
+
+            <div class="test-card-header">
+
+                <h6>
+                    <i class="bi bi-terminal me-2" style="color:#a78bfa;"></i>
+                    Test Case {{ item.test_case_number }}
+                </h6>
+
+                {% if item.passed %}
+                    <span class="test-status test-passed">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Passed
+                    </span>
+                {% else %}
+                    <span class="test-status test-failed">
+                        <i class="bi bi-x-circle-fill me-1"></i>
+                        Failed
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div class="test-card-body">
+
+                {% if item.stdout %}
+                    <h4 class="output-title">Program Output</h4>
+                    <div class="output-block">
+                        <pre>{{ item.stdout }}</pre>
+                    </div>
+                {% endif %}
+
+                {% if item.stderr %}
+                    <h4 class="output-title">Runtime Error</h4>
+                    <div class="output-block">
+                        <pre>{{ item.stderr }}</pre>
+                    </div>
+                {% endif %}
+
+                {% if item.compile_output %}
+                    <h4 class="output-title">Compilation Details</h4>
+                    <div class="output-block">
+                        <pre>{{ item.compile_output }}</pre>
+                    </div>
+                {% endif %}
+
+                {% if item.message %}
+                    <h4 class="output-title">Additional Details</h4>
+                    <div class="output-block">
+                        <pre>{{ item.message }}</pre>
+                    </div>
+                {% endif %}
+
+                {% if item.time %}
+                    <span class="execution-time">
+                        <i class="bi bi-clock me-1"></i>
+                        Execution Time: {{ item.time }} seconds
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <i class="bi bi-info-circle fs-4"></i>
+            <p class="mt-2 mb-0">
+                No visible test case details are available.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<script>
+    // Dark and Light Theme
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+
+    // Tab key inserts indentation in the code editor
+    const editor = document.getElementById("sourceCode");
+
+    editor.addEventListener("keydown", function(event) {
+        if (event.key === "Tab") {
+            event.preventDefault();
+
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+
+            this.value = this.value.substring(0, start)
+                + "    "
+                + this.value.substring(end);
+
+            this.selectionStart = this.selectionEnd = start + 4;
+        }
+    });
+</script>
+
+</body>
+</html>

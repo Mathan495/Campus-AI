@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Placement Goal | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --surface: #151f35;
+            --soft: #1c2942;
+            --border: #293650;
+            --text: #f1f5ff;
+            --muted: #9aa9c0;
+            --primary: #695cff;
+            --input: #101a2e;
+            --shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+
+        body.light-theme {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --soft: #f1f3ff;
+            --border: #e2e7f0;
+            --text: #172033;
+            --muted: #68758a;
+            --primary: #635bdb;
+            --input: #ffffff;
+            --shadow: 0 10px 30px rgba(25,35,65,.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .2s, color .2s;
+        }
+
+        a { text-decoration: none; }
+
+        /* Navbar */
+
+        .topbar {
+            height: 72px;
+            padding: 0 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg, #6655ff, #a04df4);
+            font-size: 22px;
+        }
+
+        .brand-ai { color: #917dff; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-btn:hover { color: white; opacity: .9; }
+
+        /* Main container */
+
+        .container {
+            width: 92%;
+            max-width: 850px;
+            margin: 30px auto 55px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a { color: #9485ff; }
+
+        /* Hero */
+
+        .page-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 23px 27px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+        }
+
+        .hero-label {
+            display: block;
+            color: #e2ddff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 8px;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .page-hero p {
+            color: #eeeaff;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .hero-icon {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            font-size: 24px;
+        }
+
+        /* Form card */
+
+        .form-card {
+            padding: 27px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 19px;
+            margin-bottom: 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-heading-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--soft);
+            color: #a092ff;
+            font-size: 19px;
+        }
+
+        .form-heading h2 {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Fields */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { min-width: 0; }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .required { color: #fb7185; }
+
+        .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: var(--input);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(105,92,255,.12);
+        }
+
+        .form-control option {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .form-help {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        /* Form actions */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-wrap: wrap;
+            padding-top: 22px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .primary-btn, .cancel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 41px;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-btn {
+            border: 0;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .cancel-btn {
+            border: 1px solid var(--border);
+            background: var(--soft);
+            color: var(--text);
+        }
+
+        .cancel-btn:hover {
+            border-color: var(--primary);
+            color: #a092ff;
+        }
+
+        .bottom-note {
+            margin-top: 17px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .topbar {
+                height: 65px;
+                padding: 0 4%;
+            }
+
+            .brand { font-size: 18px; }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .nav-btn {
+                padding: 10px;
+                font-size: 0;
+            }
+
+            .nav-btn i { font-size: 15px; }
+
+            .container { margin-top: 22px; }
+
+            .page-hero {
+                padding: 20px;
+            }
+
+            .page-hero h1 { font-size: 21px; }
+
+            .hero-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+
+            .form-card { padding: 20px; }
+
+            .form-grid { grid-template-columns: 1fr; }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .primary-btn, .cancel-btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="topbar">
+    <a href="{% url 'accounts:dashboard' %}" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Campus<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill"></i>
+        </button>
+
+        <a href="{% url 'placements:placement_goals' %}" class="nav-btn">
+            <i class="bi bi-arrow-left"></i>
+            My Goals
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="{% url 'accounts:dashboard' %}">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+        <i class="bi bi-chevron-right"></i>
+        <a href="{% url 'placements:dashboard' %}">Placements</a>
+        <i class="bi bi-chevron-right"></i>
+        <a href="{% url 'placements:placement_goals' %}">My Goals</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Edit Goal</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="page-hero">
+        <div>
+            <span class="hero-label">GOAL MANAGEMENT</span>
+            <h1>Edit Placement Goal</h1>
+            <p>Update your preparation target and keep your career goals on track.</p>
+        </div>
+
+        <div class="hero-icon">
+            <i class="bi bi-pencil-square"></i>
+        </div>
+    </section>
+
+    <!-- EDIT FORM -->
+    <section class="form-card">
+
+        <div class="form-heading">
+            <div class="form-heading-icon">
+                <i class="bi bi-bullseye"></i>
+            </div>
+
+            <div>
+                <h2>Goal Information</h2>
+                <p>Modify the details of your placement preparation goal.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- Goal Title -->
+                <div class="form-group">
+                    <label for="goal-title">
+                        Goal Title <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="goal-title"
+                           name="title"
+                           class="form-control"
+                           value="{{ goal.title }}"
+                           placeholder="Enter your goal title"
+                           required>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="goal-category">
+                        Category <span class="required">*</span>
+                    </label>
+
+                    <select name="category"
+                            id="goal-category"
+                            class="form-control"
+                            required>
+
+                        <option value="aptitude"
+                            {% if goal.category == "aptitude" %}selected{% endif %}>
+                            Aptitude
+                        </option>
+
+                        <option value="technical"
+                            {% if goal.category == "technical" %}selected{% endif %}>
+                            Technical
+                        </option>
+
+                        <option value="coding"
+                            {% if goal.category == "coding" %}selected{% endif %}>
+                            Coding
+                        </option>
+
+                        <option value="interview"
+                            {% if goal.category == "interview" %}selected{% endif %}>
+                            Mock Interview
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Target Count -->
+                <div class="form-group">
+                    <label for="target-count">
+                        Target Count <span class="required">*</span>
+                    </label>
+
+                    <input type="number"
+                           id="target-count"
+                           name="target_count"
+                           class="form-control"
+                           min="1"
+                           value="{{ goal.target_count }}"
+                           placeholder="Enter target count"
+                           required>
+
+                    <p class="form-help">
+                        Set the total number of activities you want to complete.
+                    </p>
+                </div>
+
+                <!-- Target Date -->
+                <div class="form-group">
+                    <label for="target-date">
+                        Target Date <span class="required">*</span>
+                    </label>
+
+                    <input type="date"
+                           id="target-date"
+                           name="target_date"
+                           class="form-control"
+                           value="{{ goal.target_date|date:'Y-m-d' }}"
+                           required>
+
+                    <p class="form-help">
+                        Select your expected goal completion date.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <button type="submit" class="primary-btn">
+                    <i class="bi bi-check2-circle"></i>
+                    Update Goal
+                </button>
+
+                <a href="{% url 'placements:placement_goals' %}"
+                   class="cancel-btn">
+                    <i class="bi bi-x-lg"></i>
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+        <p class="bottom-note">
+            <i class="bi bi-info-circle"></i>
+            Make sure your goal details and target date are correct before updating.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- THEME TOGGLE -->
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = themeToggle.querySelector("i");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-stars-fill"
+            : "bi bi-sun-fill";
+    }
+
+    applyTheme(localStorage.getItem("campusai-theme") || "dark");
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.body.classList.contains("light-theme") ? "light" : "dark";
+
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

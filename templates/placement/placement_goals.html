@@ -1,0 +1,1108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Goals | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --surface: #151f35;
+            --soft: #1c2942;
+            --border: #293650;
+            --text: #f1f5ff;
+            --muted: #9aa9c0;
+            --primary: #695cff;
+            --input: #101a2e;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #fb7185;
+            --shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+
+        body.light-theme {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --soft: #f1f3ff;
+            --border: #e2e7f0;
+            --text: #172033;
+            --muted: #68758a;
+            --primary: #635bdb;
+            --input: #ffffff;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc3545;
+            --shadow: 0 10px 30px rgba(25,35,65,.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .2s, color .2s;
+        }
+
+        a { text-decoration: none; }
+
+        /* Navbar */
+
+        .topbar {
+            height: 72px;
+            padding: 0 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6655ff, #a04df4);
+            color: white;
+            font-size: 22px;
+        }
+
+        .brand-ai { color: #917dff; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-btn:hover { color: white; opacity: .9; }
+
+        /* Main */
+
+        .container {
+            max-width: 1160px;
+            width: 92%;
+            margin: 30px auto 55px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a { color: #9485ff; }
+
+        /* Hero */
+
+        .page-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 30px;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+        }
+
+        .hero-label {
+            display: block;
+            color: #e2ddff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-hero p {
+            color: #eeeaff;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .hero-icon {
+            width: 61px;
+            height: 61px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            border-radius: 15px;
+            font-size: 26px;
+        }
+
+        /* Section headings */
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-label {
+            color: #9484ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading h2 {
+            color: var(--text);
+            font-size: 19px;
+            font-weight: 750;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* Messages */
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 11px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        /* Analytics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            padding: 19px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: #7668ed;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--soft);
+            color: #9988ff;
+            font-size: 18px;
+        }
+
+        .stat-tag {
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: var(--soft);
+            color: #a092ff;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .stat-number {
+            color: var(--text);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-number.success { color: var(--success); }
+        .stat-number.warning { color: var(--warning); }
+        .stat-number.primary { color: #9988ff; }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Common cards */
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 750;
+            margin-bottom: 20px;
+        }
+
+        .panel-title i {
+            color: #9787ff;
+            font-size: 19px;
+        }
+
+        /* Progress */
+
+        .progress-row {
+            margin-bottom: 21px;
+        }
+
+        .progress-row:last-child { margin-bottom: 0; }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 9px;
+        }
+
+        .progress-name {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .progress-value {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: var(--soft);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #6254f5, #a16af4);
+        }
+
+        .overall-progress {
+            height: 10px;
+            background: var(--soft);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .overall-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #6254f5, #a16af4);
+        }
+
+        .overall-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .overall-percent {
+            color: #9988ff;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Form */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group { min-width: 0; }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: var(--input);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(105,92,255,.12);
+        }
+
+        .form-group select option {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .form-help {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover { color: white; opacity: .9; }
+
+        .form-submit {
+            margin-top: 19px;
+        }
+
+        /* Goal cards */
+
+        .goals-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .goal-count {
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: var(--soft);
+            color: #a092ff;
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .goal-card {
+            padding: 21px;
+            margin-bottom: 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: .2s;
+        }
+
+        .goal-card:hover {
+            border-color: #7668ed;
+            box-shadow: var(--shadow);
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 19px;
+        }
+
+        .goal-title {
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 750;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .goal-category {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .goal-due {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--soft);
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .goal-progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 9px;
+        }
+
+        .goal-progress-info strong {
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .goal-progress-info span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .goal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 17px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .goal-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--success);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .goal-status.pending { color: var(--warning); }
+
+        .update-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .update-form label {
+            width: 100%;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .update-form input {
+            width: 110px;
+            min-height: 36px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--input);
+            color: var(--text);
+            outline: none;
+            font-size: 11px;
+        }
+
+        .update-form input:focus {
+            border-color: var(--primary);
+        }
+
+        .small-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .small-btn:hover { border-color: var(--primary); color: #a092ff; }
+
+        .edit-btn {
+            color: #a092ff;
+        }
+
+        .delete-btn {
+            color: var(--danger);
+        }
+
+        .delete-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            border-radius: 13px;
+            background: var(--surface);
+        }
+
+        .empty-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: var(--soft);
+            color: #9988ff;
+            font-size: 24px;
+        }
+
+        .empty-state h3 {
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .bottom-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            color: #9988ff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 650px) {
+            .topbar { padding: 0 4%; height: 65px; }
+            .brand { font-size: 18px; }
+            .brand-icon { width: 36px; height: 36px; }
+
+            .nav-btn {
+                padding: 10px;
+                font-size: 0;
+            }
+
+            .nav-btn i { font-size: 15px; }
+
+            .container { margin-top: 22px; }
+
+            .page-hero { padding: 21px; }
+            .page-hero h1 { font-size: 22px; }
+            .hero-icon { width: 47px; height: 47px; font-size: 20px; }
+
+            .two-column { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .panel { padding: 18px; }
+            .goal-card { padding: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="topbar">
+    <a href="{% url 'accounts:dashboard' %}" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Campus<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill"></i>
+        </button>
+
+        <a href="{% url 'placements:dashboard' %}" class="nav-btn">
+            <i class="bi bi-arrow-left"></i>
+            Placement Dashboard
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="{% url 'accounts:dashboard' %}">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+        <i class="bi bi-chevron-right"></i>
+        <a href="{% url 'placements:dashboard' %}">Placements</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>My Goals</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="page-hero">
+        <div>
+            <span class="hero-label">CAREER DEVELOPMENT WORKSPACE</span>
+            <h1>Placement Preparation Goals</h1>
+            <p>Set your targets, build consistent habits and monitor your placement preparation progress.</p>
+        </div>
+        <div class="hero-icon">
+            <i class="bi bi-bullseye"></i>
+        </div>
+    </section>
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                <i class="bi bi-info-circle"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- GOAL ANALYTICS -->
+    <section>
+        <div class="section-heading">
+            <div class="section-label">YOUR PERFORMANCE</div>
+            <h2>Goal Analytics</h2>
+            <p>Review your current preparation targets and achievements.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="bi bi-bullseye"></i></div>
+                    <span class="stat-tag">All Goals</span>
+                </div>
+                <div class="stat-number">{{ total_goals }}</div>
+                <div class="stat-label">Total Goals</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                    <span class="stat-tag">Achieved</span>
+                </div>
+                <div class="stat-number success">{{ completed_goals }}</div>
+                <div class="stat-label">Completed Goals</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+                    <span class="stat-tag">Remaining</span>
+                </div>
+                <div class="stat-number warning">{{ pending_goals }}</div>
+                <div class="stat-label">Pending Goals</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                    <span class="stat-tag">Overall</span>
+                </div>
+                <div class="stat-number primary">{{ overall_progress }}%</div>
+                <div class="stat-label">Overall Progress</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OVERALL AND CATEGORY PROGRESS -->
+    <div class="two-column">
+
+        <section class="panel">
+            <h3 class="panel-title">
+                <i class="bi bi-graph-up-arrow"></i>
+                Overall Preparation
+            </h3>
+
+            <div class="overall-info">
+                <span>Completed preparation targets</span>
+                <span class="overall-percent">{{ overall_progress }}%</span>
+            </div>
+
+            <div class="overall-progress">
+                <div class="overall-fill"
+                     style="width: {% if overall_progress > 100 %}100{% elif overall_progress < 0 %}0{% else %}{{ overall_progress }}{% endif %}%;">
+                </div>
+            </div>
+
+            <p class="form-help" style="margin-top:13px;">
+                Your overall progress is calculated using all goal targets.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h3 class="panel-title">
+                <i class="bi bi-bar-chart-line"></i>
+                Category-wise Progress
+            </h3>
+
+            {% for item in category_progress %}
+                <div class="progress-row">
+                    <div class="progress-info">
+                        <span class="progress-name">{{ item.name }}</span>
+                        <span class="progress-value">
+                            {{ item.completed }}/{{ item.target }} ({{ item.percentage }}%)
+                        </span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width: {% if item.percentage > 100 %}100{% elif item.percentage < 0 %}0{% else %}{{ item.percentage }}{% endif %}%;">
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="form-help">Category progress will appear when goals are available.</p>
+            {% endfor %}
+        </section>
+
+    </div>
+
+    <!-- CREATE NEW GOAL -->
+    <section class="panel">
+        <h3 class="panel-title">
+            <i class="bi bi-plus-circle"></i>
+            Create New Goal
+        </h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="goal-title">Goal Title *</label>
+                    <input type="text"
+                           id="goal-title"
+                           name="title"
+                           placeholder="Example: Solve 20 Python problems"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="goal-category">Category *</label>
+                    <select name="category" id="goal-category" required>
+                        <option value="">Select Category</option>
+                        <option value="aptitude">Aptitude</option>
+                        <option value="technical">Technical</option>
+                        <option value="coding">Coding</option>
+                        <option value="interview">Mock Interview</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-count">Target Count *</label>
+                    <input type="number"
+                           id="target-count"
+                           name="target_count"
+                           placeholder="Example: 20"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-date">Target Date *</label>
+                    <input type="date"
+                           id="target-date"
+                           name="target_date"
+                           min="{{ today|date:'Y-m-d' }}"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn form-submit">
+                <i class="bi bi-plus-lg"></i>
+                Create Goal
+            </button>
+        </form>
+    </section>
+
+    <!-- MY GOALS -->
+    <section>
+
+        <div class="goals-header">
+            <div class="section-heading" style="margin-bottom:0;">
+                <div class="section-label">PERSONAL TARGETS</div>
+                <h2>My Goals</h2>
+                <p>Track and update your individual preparation targets.</p>
+            </div>
+
+            <span class="goal-count">
+                {{ total_goals }} Goals
+            </span>
+        </div>
+
+        {% for goal in goals %}
+
+            {% widthratio goal.completed_count goal.target_count 100 as progress %}
+
+            <article class="goal-card">
+
+                <div class="goal-header">
+                    <div>
+                        <h3 class="goal-title">{{ goal.title }}</h3>
+                        <p class="goal-category">
+                            <i class="bi bi-tag"></i>
+                            {{ goal.get_category_display }}
+                        </p>
+                    </div>
+
+                    <span class="goal-due">
+                        <i class="bi bi-calendar3"></i>
+                        Due: {{ goal.target_date|date:"d M Y" }}
+                    </span>
+                </div>
+
+                <div class="goal-progress-info">
+                    <strong>Goal Progress</strong>
+                    <span>
+                        {{ goal.completed_count }}/{{ goal.target_count }}
+                        ({{ progress }}%)
+                    </span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {% if progress > 100 %}100{% elif progress < 0 %}0{% else %}{{ progress }}{% endif %}%; {% if goal.is_completed %}background:var(--success);{% endif %}">
+                    </div>
+                </div>
+
+                {% if goal.is_completed %}
+
+                    <div class="goal-actions">
+                        <span class="goal-status">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Goal Completed
+                        </span>
+                    </div>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'placements:update_goal_progress' goal.id %}"
+                          class="update-form">
+
+                        {% csrf_token %}
+
+                        <label for="completed-{{ goal.id }}">
+                            Update Completed Count
+                        </label>
+
+                        <input type="number"
+                               id="completed-{{ goal.id }}"
+                               name="completed_count"
+                               min="0"
+                               max="{{ goal.target_count }}"
+                               value="{{ goal.completed_count }}"
+                               required>
+
+                        <button type="submit" class="small-btn">
+                            <i class="bi bi-arrow-repeat"></i>
+                            Update Progress
+                        </button>
+
+                    </form>
+
+                    <div class="goal-actions">
+                        <span class="goal-status pending">
+                            <i class="bi bi-clock"></i>
+                            In Progress
+                        </span>
+                    </div>
+
+                {% endif %}
+
+                <div class="goal-actions">
+
+                    <a href="{% url 'placements:edit_placement_goal' goal.id %}"
+                       class="small-btn edit-btn">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Goal
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'placements:delete_placement_goal' goal.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this goal?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="small-btn delete-btn">
+                            <i class="bi bi-trash"></i>
+                            Delete Goal
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <h3>No Goals Created Yet</h3>
+                <p>
+                    Start planning your placement preparation by creating
+                    your first goal using the form above.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- BACK TO DASHBOARD -->
+    <a href="{% url 'placements:dashboard' %}" class="bottom-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Placement Dashboard
+    </a>
+
+</main>
+
+<script>
+    // Dark and light theme
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = themeToggle.querySelector("i");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-stars-fill"
+            : "bi bi-sun-fill";
+    }
+
+    applyTheme(localStorage.getItem("campusai-theme") || "dark");
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.body.classList.contains("light-theme") ? "light" : "dark";
+
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

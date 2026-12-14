@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Practice | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --surface: #151f35;
+            --soft: #1c2942;
+            --border: #293650;
+            --text: #f1f5ff;
+            --muted: #9aa9c0;
+            --primary: #695cff;
+            --shadow: 0 10px 30px rgba(0,0,0,.08);
+        }
+
+        body.light-theme {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --soft: #f1f3ff;
+            --border: #e2e7f0;
+            --text: #172033;
+            --muted: #68758a;
+            --primary: #635bdb;
+            --shadow: 0 10px 30px rgba(25,35,65,.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background .2s, color .2s;
+        }
+
+        a { text-decoration: none; }
+
+        /* Navbar */
+
+        .topbar {
+            height: 72px;
+            padding: 0 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6655ff, #a04df4);
+            color: white;
+            font-size: 22px;
+        }
+
+        .brand-ai { color: #917dff; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            color: white;
+            opacity: .9;
+        }
+
+        /* Main */
+
+        .container {
+            width: 92%;
+            max-width: 1160px;
+            margin: 30px auto 55px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a { color: #9485ff; }
+
+        /* Hero */
+
+        .page-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 26px 30px;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(110deg, #4036c9, #6954f5 55%, #965df0);
+        }
+
+        .hero-label {
+            display: block;
+            color: #e2ddff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .page-hero h1 {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-hero p {
+            color: #eeeaff;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .hero-icon {
+            width: 62px;
+            height: 62px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.13);
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        /* Section */
+
+        .section-heading {
+            margin-bottom: 21px;
+        }
+
+        .section-label {
+            color: #9484ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading h2 {
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Category Cards */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .category-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: .2s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            border-color: #796af1;
+            box-shadow: var(--shadow);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .category-icon {
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--soft);
+            color: #a092ff;
+            font-size: 23px;
+        }
+
+        .category-number {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .category-card h3 {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 750;
+            line-height: 1.5;
+            margin-bottom: 9px;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #6254f5, #9658ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .start-btn:hover {
+            color: white;
+            opacity: .9;
+            transform: translateY(-1px);
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            padding: 45px 20px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+        }
+
+        .empty-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            border-radius: 14px;
+            background: var(--soft);
+            color: #9988ff;
+            font-size: 24px;
+        }
+
+        .empty-state h3 {
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .topbar {
+                height: 65px;
+                padding: 0 4%;
+            }
+
+            .brand { font-size: 18px; }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                padding: 10px;
+                font-size: 0;
+            }
+
+            .back-btn i { font-size: 15px; }
+
+            .container { margin-top: 22px; }
+
+            .page-hero {
+                padding: 21px;
+            }
+
+            .page-hero h1 { font-size: 22px; }
+
+            .page-hero p { font-size: 12px; }
+
+            .hero-icon {
+                width: 47px;
+                height: 47px;
+                font-size: 20px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .category-card { padding: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="topbar">
+    <a href="{% url 'accounts:dashboard' %}" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Campus<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill"></i>
+        </button>
+
+        <a href="{% url 'placements:dashboard' %}" class="back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Back to Placement
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'accounts:dashboard' %}">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+        <i class="bi bi-chevron-right"></i>
+        <a href="{% url 'placements:dashboard' %}">Placements</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Aptitude Practice</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div>
+            <span class="hero-label">PLACEMENT PREPARATION</span>
+            <h1>Aptitude Practice</h1>
+            <p>
+                Strengthen your problem-solving skills through quantitative
+                aptitude, logical reasoning and verbal ability practice.
+            </p>
+        </div>
+
+        <div class="hero-icon">
+            <i class="bi bi-lightbulb-fill"></i>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section>
+
+        <div class="section-heading">
+            <div class="section-label">PRACTICE CATEGORIES</div>
+            <h2>Choose Your Aptitude Category</h2>
+            <p>
+                Select a category below to begin practicing and improve
+                your placement readiness.
+            </p>
+        </div>
+
+        {% if categories %}
+
+            <div class="category-grid">
+
+                {% for category in categories %}
+
+                    <article class="category-card">
+
+                        <div class="card-top">
+                            <div class="category-icon">
+                                {{ category.icon }}
+                            </div>
+
+                            <span class="category-number">
+                                {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                            </span>
+                        </div>
+
+                        <h3>{{ category.name }}</h3>
+
+                        <p>{{ category.description }}</p>
+
+                        <a href="{% url 'placements:aptitude_practice' category.slug %}"
+                           class="start-btn">
+                            Start Practice
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <h3>No Aptitude Categories Available</h3>
+                <p>Please check again later for available practice categories.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<!-- Theme Toggle -->
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = themeToggle.querySelector("i");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-stars-fill"
+            : "bi bi-sun-fill";
+    }
+
+    applyTheme(localStorage.getItem("campusai-theme") || "dark");
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.body.classList.contains("light-theme") ? "light" : "dark";
+
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

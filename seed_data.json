@@ -1,0 +1,2674 @@
+[
+{
+  "model": "placements.aptitudequestion",
+  "pk": 1,
+  "fields": {
+    "category": "quantitative",
+    "question": "A shopkeeper buys a product for ₹500 and sells it for ₹600. What is the profit percentage?",
+    "option_a": "A. 10%",
+    "option_b": "B. 15%",
+    "option_c": "C. 20%",
+    "option_d": "D. 25%",
+    "correct_answer": "C",
+    "explanation": "Profit = 600 − 500 = ₹100.\r\n Profit percentage = (100/500) × 100 = 20%.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:07:41.211Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 2,
+  "fields": {
+    "category": "quantitative",
+    "question": "What is 25% of 480?",
+    "option_a": "A. 100",
+    "option_b": "B. 110",
+    "option_c": "C. 120",
+    "option_d": "D. 125",
+    "correct_answer": "C",
+    "explanation": "480 × 25/100 = 120.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:08:37.753Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 3,
+  "fields": {
+    "category": "quantitative",
+    "question": "A train travels 180 km in 3 hours. What is its average speed?",
+    "option_a": "A. 50 km/h",
+    "option_b": "B. 60 km/h",
+    "option_c": "C. 70 km/h",
+    "option_d": "D. 80 km/h",
+    "correct_answer": "B",
+    "explanation": "Speed = Distance / Time = 180/3 = 60 km/h.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:09:28.721Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 4,
+  "fields": {
+    "category": "reasoning",
+    "question": "Find the next number: 2, 4, 8, 16, 32, ?",
+    "option_a": "A. 48",
+    "option_b": "B. 56",
+    "option_c": "C. 64",
+    "option_d": "D. 72",
+    "correct_answer": "C",
+    "explanation": "Each number is multiplied by 2.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:10:46.332Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 5,
+  "fields": {
+    "category": "reasoning",
+    "question": "If CAT is coded as DBU by shifting each letter one position forward, how is DOG coded?",
+    "option_a": "A. EPH",
+    "option_b": "B. EOG",
+    "option_c": "C. FPH",
+    "option_d": "D. EPI",
+    "correct_answer": "A",
+    "explanation": "D → E, O → P and G → H.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:11:32.254Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 6,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the synonym of \"Abundant\".",
+    "option_a": "A. Scarce",
+    "option_b": "B. Plentiful",
+    "option_c": "C. Limited",
+    "option_d": "D. Empty",
+    "correct_answer": "B",
+    "explanation": "Abundant means available in large quantities.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:12:32.114Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 7,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the antonym of \"Expand\".",
+    "option_a": "A. Increase",
+    "option_b": "B. Extend",
+    "option_c": "C. Contract",
+    "option_d": "D. Enlarge",
+    "correct_answer": "C",
+    "explanation": "Contract means to become smaller.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:13:17.184Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 8,
+  "fields": {
+    "category": "quantitative",
+    "question": "A number is increased by 20% and then decreased by 20%. What is the overall percentage change?",
+    "option_a": "A. No change",
+    "option_b": "B. 2% decrease",
+    "option_c": "C. 4% decrease",
+    "option_d": "D. 4% increase",
+    "correct_answer": "C",
+    "explanation": "Assume 100. After 20% increase = 120. After 20% decrease = 96. Net decrease = 4%.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:17:00.637Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 9,
+  "fields": {
+    "category": "quantitative",
+    "question": "A number is increased by 20% and then decreased by 20%. What is the overall percentage change?",
+    "option_a": "A. No change",
+    "option_b": "B. 2% decrease",
+    "option_c": "C. 4% decrease",
+    "option_d": "D. 4% increase",
+    "correct_answer": "C",
+    "explanation": "Assume 100. After 20% increase = 120. After 20% decrease = 96. Net decrease = 4%.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:17:52.556Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 10,
+  "fields": {
+    "category": "quantitative",
+    "question": "A shopkeeper purchases a product for ₹800 and sells it at a profit of 15%. Find the selling price.",
+    "option_a": "A. ₹900",
+    "option_b": "B. ₹920",
+    "option_c": "C. ₹940",
+    "option_d": "D. ₹960",
+    "correct_answer": "B",
+    "explanation": "Profit = 800 × 15/100 = ₹120. Selling price = 800 + 120 = ₹920.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:18:57.517Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 11,
+  "fields": {
+    "category": "quantitative",
+    "question": "A shopkeeper purchases a product for ₹800 and sells it at a profit of 15%. Find the selling price.",
+    "option_a": "A. ₹900",
+    "option_b": "B. ₹920",
+    "option_c": "C. ₹940",
+    "option_d": "D. ₹960",
+    "correct_answer": "B",
+    "explanation": "Profit = 800 × 15/100 = ₹120. Selling price = 800 + 120 = ₹920.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:19:08.885Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 12,
+  "fields": {
+    "category": "quantitative",
+    "question": "The ratio of boys to girls in a class is 3:5. If the total number of students is 64, how many boys are there?",
+    "option_a": "A. 20",
+    "option_b": "B. 24",
+    "option_c": "C. 32",
+    "option_d": "D. 40",
+    "correct_answer": "B",
+    "explanation": "Total parts = 3 + 5 = 8. Boys = 64 × 3/8 = 24.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:20:56.295Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 13,
+  "fields": {
+    "category": "quantitative",
+    "question": "The average of five numbers is 18. The sum of four numbers is 68. Find the fifth number.",
+    "option_a": "A. 20",
+    "option_b": "B. 21",
+    "option_c": "C. 22",
+    "option_d": "D. 24",
+    "correct_answer": "C",
+    "explanation": "Total = 18 × 5 = 90. Fifth number = 90 − 68 = 22.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:22:28.836Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 14,
+  "fields": {
+    "category": "quantitative",
+    "question": "A train 120 metres long crosses a pole in 6 seconds. Find its speed in km/hr.",
+    "option_a": "A. 60 km/hr",
+    "option_b": "B. 72 km/hr",
+    "option_c": "C. 80 km/hr",
+    "option_d": "D. 90 km/hr",
+    "correct_answer": "B",
+    "explanation": "Speed = 120/6 = 20 m/s. Convert to km/hr: 20 × 18/5 = 72 km/hr.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:23:33.264Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 15,
+  "fields": {
+    "category": "quantitative",
+    "question": "A can complete a job in 12 days and B can complete it in 18 days. How many days will they take working together?",
+    "option_a": "A. 6 days",
+    "option_b": "B. 7.2 days",
+    "option_c": "C. 8 days",
+    "option_d": "D. 9 days",
+    "correct_answer": "B",
+    "explanation": "Combined work per day = 1/12 + 1/18 = 5/36. Total time = 36/5 = 7.2 days.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:24:39.117Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 16,
+  "fields": {
+    "category": "quantitative",
+    "question": "Find the simple interest on ₹5,000 at 8% per annum for 2 years.",
+    "option_a": "A. ₹600",
+    "option_b": "B. ₹700",
+    "option_c": "C. ₹800",
+    "option_d": "D. ₹900",
+    "correct_answer": "C",
+    "explanation": "SI = (P × R × T)/100 = (5000 × 8 × 2)/100 = ₹800.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:25:34.737Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 17,
+  "fields": {
+    "category": "quantitative",
+    "question": "Pipe A fills a tank in 6 hours and Pipe B fills it in 12 hours. How long will they take together?",
+    "option_a": "A. 3 hours",
+    "option_b": "B. 4 hours",
+    "option_c": "C. 5 hours",
+    "option_d": "D. 6 hours",
+    "correct_answer": "B",
+    "explanation": "Combined rate = 1/6 + 1/12 = 3/12 = 1/4. Time = 4 hours.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:26:27.586Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 18,
+  "fields": {
+    "category": "quantitative",
+    "question": "A car travels 150 km at a constant speed of 60 km/hr. How much time does it take?",
+    "option_a": "A. 2 hours",
+    "option_b": "B. 2.5 hours",
+    "option_c": "C. 3 hours",
+    "option_d": "D. 3.5 hours",
+    "correct_answer": "B",
+    "explanation": "Time = Distance/Speed = 150/60 = 2.5 hours.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:27:20.342Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 19,
+  "fields": {
+    "category": "reasoning",
+    "question": "Find the next number: 2, 6, 12, 20, 30, ?",
+    "option_a": "A. 36",
+    "option_b": "B. 40",
+    "option_c": "C. 42",
+    "option_d": "D. 44",
+    "correct_answer": "C",
+    "explanation": "Differences are 4, 6, 8, 10. Next difference = 12. Answer = 30 + 12 = 42.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:29:00.792Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 20,
+  "fields": {
+    "category": "reasoning",
+    "question": "Find the missing number: 3, 9, 27, 81, ?",
+    "option_a": "A. 162",
+    "option_b": "B. 189",
+    "option_c": "C. 243",
+    "option_d": "D. 324",
+    "correct_answer": "C",
+    "explanation": "Each number is multiplied by 3. 81 × 3 = 243.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:29:46.942Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 21,
+  "fields": {
+    "category": "reasoning",
+    "question": "Choose the number that does not belong to the group.",
+    "option_a": "A. 8",
+    "option_b": "B. 27",
+    "option_c": "C. 64",
+    "option_d": "D. 100",
+    "correct_answer": "D",
+    "explanation": "8, 27 and 64 are perfect cubes (2³, 3³, 4³). 100 is not a perfect cube.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:31:24.631Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 22,
+  "fields": {
+    "category": "reasoning",
+    "question": "A person walks 5 km north and then 3 km east. In which direction is the person from the starting point?",
+    "option_a": "A. North-West",
+    "option_b": "B. South-East",
+    "option_c": "C. North-East",
+    "option_d": "D. South-West",
+    "correct_answer": "C",
+    "explanation": "The person moves north and east, so the final direction is North-East.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:33:41.777Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 23,
+  "fields": {
+    "category": "reasoning",
+    "question": "Ravi says, \"She is the daughter of my mother's only son.\" Who is the girl to Ravi?",
+    "option_a": "A. Sister",
+    "option_b": "B. Daughter",
+    "option_c": "C. Mother",
+    "option_d": "D. Cousin",
+    "correct_answer": "B",
+    "explanation": "Ravi is his mother's only son. Therefore, the girl's father is Ravi. She is his daughter.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:34:41.629Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 24,
+  "fields": {
+    "category": "reasoning",
+    "question": "In a class, Arun is 12th from the top and 18th from the bottom. How many students are there?",
+    "option_a": "A. 28",
+    "option_b": "B. 29",
+    "option_c": "C. 30",
+    "option_d": "D. 31",
+    "correct_answer": "B",
+    "explanation": "Total = 12 + 18 − 1 = 29.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:35:31.036Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 25,
+  "fields": {
+    "category": "reasoning",
+    "question": "Find the next letter: A, C, F, J, O, ?",
+    "option_a": "A. S",
+    "option_b": "B. T",
+    "option_c": "C. U",
+    "option_d": "D. V",
+    "correct_answer": "C",
+    "explanation": "Alphabet positions increase by 2, 3, 4, 5 and then 6. O + 6 = U.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:36:30.399Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 26,
+  "fields": {
+    "category": "reasoning",
+    "question": "Statements:\r\n- All roses are flowers.\r\n- All flowers are plants.\r\nConclusion: All roses are plants.",
+    "option_a": "A. True",
+    "option_b": "B. False",
+    "option_c": "C. Cannot be determined",
+    "option_d": "D. None of these",
+    "correct_answer": "A",
+    "explanation": "Since roses are flowers and flowers are plants, all roses must be plants.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:40:17.055Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 27,
+  "fields": {
+    "category": "reasoning",
+    "question": "Five people A, B, C, D and E sit in a row. A is immediately to the left of B. C is immediately to the right of B. Which person is in the middle if the arrangement is D, A, B, C, E?",
+    "option_a": "A. A",
+    "option_b": "B. B",
+    "option_c": "C. C",
+    "option_d": "D. D",
+    "correct_answer": "B",
+    "explanation": "The third position in D, A, B, C, E is occupied by B.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:41:15.763Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 28,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the synonym of \"Abundant\".",
+    "option_a": "A. Scarce",
+    "option_b": "B. Plentiful",
+    "option_c": "C. Limited",
+    "option_d": "D. Rare",
+    "correct_answer": "B",
+    "explanation": "Abundant means available in large quantities. Plentiful has the same meaning.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:42:20.004Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 29,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the antonym of \"Expand\".",
+    "option_a": "A. Increase",
+    "option_b": "B. Extend",
+    "option_c": "C. Contract",
+    "option_d": "D. Enlarge",
+    "correct_answer": "C",
+    "explanation": "Expand means to become larger. Contract means to become smaller.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:43:30.768Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 30,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the grammatically correct sentence.",
+    "option_a": "A. She go to college every day.",
+    "option_b": "B. She going to college every day.",
+    "option_c": "C. She goes to college every day.",
+    "option_d": "D. She gone to college every day.",
+    "correct_answer": "C",
+    "explanation": "With the singular subject \"She\", the simple present verb takes \"s\".",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:45:58.375Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 31,
+  "fields": {
+    "category": "verbal",
+    "question": "He has been working here _____ 2022.",
+    "option_a": "A. For",
+    "option_b": "B. Since",
+    "option_c": "C. From",
+    "option_d": "D. By",
+    "correct_answer": "B",
+    "explanation": "Use \"since\" for a specific starting point in time.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:47:41.984Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 32,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the correct article: She is _____ honest person.",
+    "option_a": "A. A",
+    "option_b": "B. An",
+    "option_c": "C. The",
+    "option_d": "D. No article",
+    "correct_answer": "B",
+    "explanation": "\"Honest\" begins with a vowel sound because the h is silent. Therefore, use \"an\".",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:48:33.624Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 33,
+  "fields": {
+    "category": "verbal",
+    "question": "Identify the incorrect part: \"He do not like coffee.\"",
+    "option_a": "A. He",
+    "option_b": "B. do not",
+    "option_c": "C. like",
+    "option_d": "D. coffee",
+    "correct_answer": "B",
+    "explanation": "The correct sentence is \"He does not like coffee.\" The auxiliary \"does\" is used with he/she/it.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:49:17.993Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 34,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the correct sentence.",
+    "option_a": "A. I am senior than him.",
+    "option_b": "B. I am senior to him.",
+    "option_c": "C. I am senior from him.",
+    "option_d": "D. I am senior with him.",
+    "correct_answer": "B",
+    "explanation": "The adjective \"senior\" is followed by the preposition \"to\", not \"than\".",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:50:18.458Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 35,
+  "fields": {
+    "category": "verbal",
+    "question": "Change into passive voice: \"The manager approved the request.\"",
+    "option_a": "A. The request approved the manager.",
+    "option_b": "B. The request was approved by the manager.",
+    "option_c": "C. The manager was approved by the request.",
+    "option_d": "D. The request is approving the manager.",
+    "correct_answer": "B",
+    "explanation": "Object \"the request\" becomes the subject. Simple past passive uses \"was/were + past participle\".",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T15:52:17.690Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 36,
+  "fields": {
+    "category": "verbal",
+    "question": "Choose the correctly spelled word.",
+    "option_a": "A. Accomodation",
+    "option_b": "B. Acommodation",
+    "option_c": "C. Accommodation",
+    "option_d": "D. Accommadation",
+    "correct_answer": "C",
+    "explanation": "The correct spelling is Accommodation, with double c and double m.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:53:20.968Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.aptitudequestion",
+  "pk": 37,
+  "fields": {
+    "category": "verbal",
+    "question": "Although it was raining heavily, they _____ the match.",
+    "option_a": "A. continued",
+    "option_b": "B. continues",
+    "option_c": "C. continuing",
+    "option_d": "D. continue",
+    "correct_answer": "A",
+    "explanation": "The sentence is in the past tense. \"Continued\" is the correct past-tense form.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T15:54:14.459Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 1,
+  "fields": {
+    "subject": "python",
+    "question": "What is the output of print(2 ** 3) in Python?",
+    "option_a": "A. 6",
+    "option_b": "B. 8",
+    "option_c": "C. 9",
+    "option_d": "- D. 5",
+    "correct_answer": "B",
+    "explanation": "The ** operator performs exponentiation. 2 × 2 × 2 = 8.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:34:28.616Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 2,
+  "fields": {
+    "subject": "python",
+    "question": "Which keyword is used to define a function in Python?",
+    "option_a": "A. function",
+    "option_b": "B. define",
+    "option_c": "C. def",
+    "option_d": "D. fun",
+    "correct_answer": "C",
+    "explanation": "Python uses the def keyword to define a function.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:35:21.848Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 3,
+  "fields": {
+    "subject": "python",
+    "question": "Which data type stores key-value pairs in Python?",
+    "option_a": "A. List",
+    "option_b": "B. Tuple",
+    "option_c": "C. Set",
+    "option_d": "D. Dictionary",
+    "correct_answer": "D",
+    "explanation": "A dictionary stores data as key-value pairs.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:36:14.935Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 4,
+  "fields": {
+    "subject": "python",
+    "question": "What is the output of len(\"CampusAI\")?",
+    "option_a": "A. 7",
+    "option_b": "B. 8",
+    "option_c": "C. 9",
+    "option_d": "D. 10",
+    "correct_answer": "B",
+    "explanation": "CampusAI contains 8 characters.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:37:03.698Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 5,
+  "fields": {
+    "subject": "python",
+    "question": "Which statement is used to handle exceptions in Python?",
+    "option_a": "A. try-except",
+    "option_b": "B. if-else",
+    "option_c": "C. for-while",
+    "option_d": "D. def-return",
+    "correct_answer": "A",
+    "explanation": "A try-except block handles exceptions that occur during program execution.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:37:50.201Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 6,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL command retrieves data from a table?",
+    "option_a": "A. INSERT",
+    "option_b": "B. UPDATE",
+    "option_c": "C. SELECT",
+    "option_d": "D. DELETE",
+    "correct_answer": "C",
+    "explanation": "SELECT retrieves records from database tables.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:38:41.335Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 7,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL clause filters records based on a condition?",
+    "option_a": "A. ORDER BY",
+    "option_b": "B. WHERE",
+    "option_c": "C. GROUP BY",
+    "option_d": "D. SELECT",
+    "correct_answer": "B",
+    "explanation": "WHERE filters rows based on specified conditions.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:39:26.561Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 8,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL function counts the number of rows?",
+    "option_a": "A. SUM()",
+    "option_b": "B. AVG()",
+    "option_c": "C. MAX()",
+    "option_d": "D. COUNT()",
+    "correct_answer": "D",
+    "explanation": "COUNT() returns the number of rows matching the query conditions.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:40:16.115Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 9,
+  "fields": {
+    "subject": "dbms",
+    "question": "What does DBMS stand for?",
+    "option_a": "A. Database Management System",
+    "option_b": "B. Data Backup Management Software",
+    "option_c": "C. Digital Base Management System",
+    "option_d": "D. Database Monitoring Service",
+    "correct_answer": "A",
+    "explanation": "DBMS stands for Database Management System.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:41:05.328Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 10,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which key uniquely identifies each record in a table?",
+    "option_a": "A. Foreign Key",
+    "option_b": "B. Primary Key",
+    "option_c": "C. Composite Attribute",
+    "option_d": "D. Secondary Attribute",
+    "correct_answer": "B",
+    "explanation": "A primary key uniquely identifies each row in a table and cannot contain NULL values.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:42:19.471Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 11,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which normal form eliminates partial functional dependencies?",
+    "option_a": "A. First Normal Form (1NF)",
+    "option_b": "B. Second Normal Form (2NF)",
+    "option_c": "C. Third Normal Form (3NF)",
+    "option_d": "D. Fourth Normal Form (4NF)",
+    "correct_answer": "B",
+    "explanation": "Second Normal Form eliminates partial dependencies of non-key attributes on candidate keys.",
+    "difficulty": "medium",
+    "created_at": "2026-10-31T06:43:23.771Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 12,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which ACID property ensures that a transaction is completed entirely or not at all?",
+    "option_a": "A. Consistency",
+    "option_b": "B. Isolation",
+    "option_c": "C. Atomicity",
+    "option_d": "D. Durability",
+    "correct_answer": "C",
+    "explanation": "Atomicity guarantees all-or-nothing transaction execution.",
+    "difficulty": "medium",
+    "created_at": "2026-10-31T06:44:10.393Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 13,
+  "fields": {
+    "subject": "oops",
+    "question": "Which OOP concept combines data and methods into a single unit?",
+    "option_a": "A. Inheritance",
+    "option_b": "B. Polymorphism",
+    "option_c": "C. Encapsulation",
+    "option_d": "D. Abstraction",
+    "correct_answer": "C",
+    "explanation": "Encapsulation bundles data and methods within a class and controls access to its internal state.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:46:21.861Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 14,
+  "fields": {
+    "subject": "oops",
+    "question": "Which OOP concept allows a class to acquire properties and methods from another class?",
+    "option_a": "A. Inheritance",
+    "option_b": "B. Abstraction",
+    "option_c": "C. Encapsulation",
+    "option_d": "D. Compilation",
+    "correct_answer": "A",
+    "explanation": "Inheritance allows a child class to reuse and extend a parent class.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:47:15.597Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 15,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an operating system?",
+    "option_a": "A. Design websites",
+    "option_b": "B. Manage computer hardware and software resources",
+    "option_c": "C. Create programming languages",
+    "option_d": "D. Edit images",
+    "correct_answer": "B",
+    "explanation": "An operating system manages hardware, processes, memory and other system resources.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:48:00.494Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 16,
+  "fields": {
+    "subject": "os",
+    "question": "Which scheduling algorithm executes processes in arrival order?",
+    "option_a": "A. Round Robin",
+    "option_b": "B. Shortest Job First",
+    "option_c": "C. First Come First Served",
+    "option_d": "D. Priority Scheduling",
+    "correct_answer": "C",
+    "explanation": "FCFS schedules processes according to their arrival order.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:48:41.826Z",
+    "companies": []
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 17,
+  "fields": {
+    "subject": "cn",
+    "question": "What is the full form of LAN?",
+    "option_a": "A. Local Area Network",
+    "option_b": "B. Large Access Network",
+    "option_c": "C. Logical Area Node",
+    "option_d": "D. Long Area Network",
+    "correct_answer": "A",
+    "explanation": "LAN stands for Local Area Network, which connects devices within a limited geographical area.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:49:28.155Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 18,
+  "fields": {
+    "subject": "cn",
+    "question": "Which protocol is primarily used to transfer web pages securely?",
+    "option_a": "A. FTP",
+    "option_b": "B. HTTP",
+    "option_c": "C. HTTPS",
+    "option_d": "D. SMTP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses HTTP over a secure TLS connection.",
+    "difficulty": "easy",
+    "created_at": "2026-10-31T06:50:11.740Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 19,
+  "fields": {
+    "subject": "python",
+    "question": "What will be the output of the following Python code?",
+    "option_a": "Option A: 3.33",
+    "option_b": "Option B: 3",
+    "option_c": "Option C: 4",
+    "option_d": "Option D: 1",
+    "correct_answer": "B",
+    "explanation": "The // operator performs floor division. Therefore, 10 // 3 gives 3.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:03:32.204Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 20,
+  "fields": {
+    "subject": "python",
+    "question": "What will be the output of the following code?",
+    "option_a": "Option A: Python",
+    "option_b": "Option B: nohtyP",
+    "option_c": "Option C: Pnohty",
+    "option_d": "Option D: Error",
+    "correct_answer": "B",
+    "explanation": "The slicing operation [::-1] reverses the string. Therefore, the output is nohtyP.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:05:24.585Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 21,
+  "fields": {
+    "subject": "python",
+    "question": "What will be the output of the following code?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 6",
+    "option_d": "Option D: 50",
+    "correct_answer": "B",
+    "explanation": "The append() method adds one element to the end of the list. The list contains five elements after insertion.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:06:31.809Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 22,
+  "fields": {
+    "subject": "python",
+    "question": "Which of the following statements about Python tuples is correct?",
+    "option_a": "Option A: Tuples are mutable.    .",
+    "option_b": "Option B: Tuples cannot store duplicate values.",
+    "option_c": "Option C: Tuples are immutable.",
+    "option_d": "Option D: Tuples can store only integer values",
+    "correct_answer": "C",
+    "explanation": "Tuples are immutable, meaning their elements cannot be modified after creation. They can contain duplicate values and different data types.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:08:07.661Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 23,
+  "fields": {
+    "subject": "python",
+    "question": "What will be the output of the following code?",
+    "option_a": "Option A: 10",
+    "option_b": "Option B: 15",
+    "option_c": "Option C: 5",
+    "option_d": "Option D: Error",
+    "correct_answer": "B",
+    "explanation": "The parameter b has a default value of 5. Since only a is passed, the function calculates 10 + 5 = 15.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T16:09:05.145Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 24,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL command is used to retrieve data from a database table?",
+    "option_a": "Option A: INSERT",
+    "option_b": "Option B: UPDATE",
+    "option_c": "Option C: SELECT",
+    "option_d": "Option D: DELETE",
+    "correct_answer": "C",
+    "explanation": "The SELECT statement retrieves records from one or more database tables.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:36:40.532Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 25,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL query retrieves employees whose salary is greater than 30,000?",
+    "option_a": "Option A: SELECT * FROM Employee WHERE salary > 30000;",
+    "option_b": "Option B: SELECT * FROM Employee HAVING salary > 30000;",
+    "option_c": "Option C: SELECT salary > 30000 FROM Employee;",
+    "option_d": "Option D: SELECT * FROM Employee ORDER BY salary > 30000;",
+    "correct_answer": "A",
+    "explanation": "The WHERE clause filters individual records based on a specified condition.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:41:22.560Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 26,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL keyword is used to retrieve only unique values from a column?",
+    "option_a": "Option A: UNIQUE",
+    "option_b": "Option B: DISTINCT",
+    "option_c": "Option C: DIFFERENT",
+    "option_d": "Option D: ONLY",
+    "correct_answer": "B",
+    "explanation": "DISTINCT removes duplicate rows from the query result.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:42:33.514Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 27,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL query sorts employee records by salary in descending order?",
+    "option_a": "Option A: SELECT * FROM Employee ORDER BY salary ASC;",
+    "option_b": "Option B: SELECT * FROM Employee SORT BY salary DESC;",
+    "option_c": "Option C: SELECT * FROM Employee ORDER BY salary DESC;",
+    "option_d": "Option D: SELECT * FROM Employee GROUP BY salary DESC;",
+    "correct_answer": "C",
+    "explanation": "ORDER BY sorts records. DESC arranges values from highest to lowest.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:43:28.560Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 28,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL command removes all records from a table while keeping the table structure?",
+    "option_a": "Option A: DROP",
+    "option_b": "Option B: DELETE",
+    "option_c": "Option C: ALTER",
+    "option_d": "Option D: CREATE",
+    "correct_answer": "B",
+    "explanation": "DELETE FROM table_name; removes all rows when no WHERE condition is specified, but retains the table structure.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:44:31.320Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 29,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL aggregate function calculates the average value of a numeric column?",
+    "option_a": "Option A: SUM()",
+    "option_b": "Option B: COUNT()",
+    "option_c": "Option C: AVG()",
+    "option_d": "Option D: MAX()",
+    "correct_answer": "C",
+    "explanation": "AVG() calculates the average of non-NULL numeric values in a column.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:45:31.130Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 30,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL aggregate function calculates the average value of a numeric column?",
+    "option_a": "Option A: SUM()",
+    "option_b": "Option B: COUNT()",
+    "option_c": "Option C: AVG()",
+    "option_d": "Option D: MAX()",
+    "correct_answer": "C",
+    "explanation": "AVG() calculates the average of non-NULL numeric values in a column.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:47:02.832Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 31,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL clause groups rows that have the same values in specified columns?",
+    "option_a": "Option A: ORDER BY",
+    "option_b": "Option B: GROUP BY",
+    "option_c": "Option C: WHERE",
+    "option_d": "Option D: DISTINCT",
+    "correct_answer": "B",
+    "explanation": "GROUP BY combines records with matching values, commonly used with aggregate functions.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:48:19.351Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 32,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL clause groups rows that have the same values in specified columns?",
+    "option_a": "Option A: ORDER BY",
+    "option_b": "Option B: GROUP BY",
+    "option_c": "Option C: WHERE",
+    "option_d": "Option D: DISTINCT",
+    "correct_answer": "B",
+    "explanation": "GROUP BY combines records with matching values, commonly used with aggregate functions.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:48:24.153Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 33,
+  "fields": {
+    "subject": "sql",
+    "question": "Which clause is used to filter grouped records based on an aggregate condition?",
+    "option_a": "Option A: WHERE",
+    "option_b": "Option B: ORDER BY",
+    "option_c": "Option C: HAVING",
+    "option_d": "Option D: DISTINCT",
+    "correct_answer": "C",
+    "explanation": "HAVING filters groups after grouping, whereas WHERE filters rows before grouping.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T16:50:27.985Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 34,
+  "fields": {
+    "subject": "sql",
+    "question": "What does the following SQL query return?",
+    "option_a": "Option A: Total number of columns",
+    "option_b": "Option B: Total number of rows",
+    "option_c": "Option C: Maximum salary",
+    "option_d": "Option D: Number of unique employees",
+    "correct_answer": "B",
+    "explanation": "COUNT(*) returns the total number of rows in the table, including rows containing NULL values.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:51:49.220Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 35,
+  "fields": {
+    "subject": "sql",
+    "question": "Which SQL query retrieves employees whose names start with the letter 'A'?",
+    "option_a": "Option A: SELECT * FROM Employee WHERE name LIKE '%A';",
+    "option_b": "Option B: SELECT * FROM Employee WHERE name LIKE 'A%';",
+    "option_c": "Option C: SELECT * FROM Employee WHERE name = '%A';",
+    "option_d": "Option D: SELECT * FROM Employee WHERE name LIKE '_A';",
+    "correct_answer": "B",
+    "explanation": "In SQL, % represents zero or more characters. A% matches names beginning with A.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:53:48.387Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 36,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which SQL JOIN returns only the matching records from both tables?",
+    "option_a": "Option A: LEFT JOIN",
+    "option_b": "Option B: RIGHT JOIN",
+    "option_c": "Option C: INNER JOIN",
+    "option_d": "Option D: FULL OUTER JOIN",
+    "correct_answer": "C",
+    "explanation": "INNER JOIN returns rows where the join condition matches in both tables.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T16:59:38.650Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 37,
+  "fields": {
+    "subject": "dbms",
+    "question": "What does a LEFT JOIN return?",
+    "option_a": "Option A: Only matching records from both tables.",
+    "option_b": "Option B: All records from the left table and matching records from the right table.",
+    "option_c": "Option C: All records from the right table only.",
+    "option_d": "Option D: Only unmatched records from both tables",
+    "correct_answer": "B",
+    "explanation": "A LEFT JOIN returns every row from the left table. If no matching right-side row exists, right-side columns contain NULL.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:01:03.457Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 38,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which statement about a primary key is correct?",
+    "option_a": "Option A: It allows duplicate values.",
+    "option_b": "Option B: It uniquely identifies each record in a table.",
+    "option_c": "Option C: It always contains NULL values.",
+    "option_d": "Option D: A table must have multiple primary keys.",
+    "correct_answer": "B",
+    "explanation": "A primary key uniquely identifies each row. It cannot contain NULL values, and a table has only one primary key constraint, which may consist of multiple columns.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:02:04.778Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 39,
+  "fields": {
+    "subject": "dbms",
+    "question": "What is the main purpose of a foreign key in a relational database?",
+    "option_a": "Option A: To uniquely identify every record in the same table.",
+    "option_b": "Option B: To sort records automatically.",
+    "option_c": "Option C: To establish a relationship between tables.",
+    "option_d": "Option D: To delete duplicate records.",
+    "correct_answer": "C",
+    "explanation": "A foreign key establishes a relationship between tables by referencing a candidate key, commonly a primary key, in another table.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:02:59.802Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 40,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which SQL operator combines the results of two SELECT queries and removes duplicate rows?",
+    "option_a": "Option A: JOIN",
+    "option_b": "Option B: UNION",
+    "option_c": "Option C: UNION ALL",
+    "option_d": "Option D: INTERSECT ALL",
+    "correct_answer": "B",
+    "explanation": "UNION combines the results of compatible SELECT queries and removes duplicate rows. UNION ALL retains duplicates.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:03:44.122Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 41,
+  "fields": {
+    "subject": "dbms",
+    "question": "What is the primary purpose of database normalization?",
+    "option_a": "Option A: Increase data duplication.",
+    "option_b": "Option B: Reduce data redundancy and improve data integrity.",
+    "option_c": "Option C: Increase the number of tables without purpose.",
+    "option_d": "Option D: Delete all relationships between tables.",
+    "correct_answer": "B",
+    "explanation": "Normalization organizes database tables to reduce unnecessary duplication and prevent insertion, update and deletion anomalies.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:04:55.018Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 42,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which condition must be satisfied for a table to be in First Normal Form (1NF)?",
+    "option_a": "Option A: Every column must contain multiple values.",
+    "option_b": "Option B: Each attribute must contain atomic values.",
+    "option_c": "Option C: Every table must have two primary keys.",
+    "option_d": "Option D: All columns must contain duplicate values.",
+    "correct_answer": "B",
+    "explanation": "1NF requires each cell to contain a single atomic value and each row to be identifiable.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:05:47.363Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 43,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which ACID property ensures that a database transaction is completed entirely or not executed at all?",
+    "option_a": "Option A: Consistency",
+    "option_b": "Option B: Isolation",
+    "option_c": "Option C: Atomicity",
+    "option_d": "Option D: Durability",
+    "correct_answer": "C",
+    "explanation": "Atomicity ensures that a transaction is treated as a single unit. Either all operations succeed or none are committed.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:06:42.511Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 44,
+  "fields": {
+    "subject": "dbms",
+    "question": "What is the main purpose of creating an index on a database table?",
+    "option_a": "Option A: To increase data duplication.",
+    "option_b": "Option B: To improve data retrieval speed.",
+    "option_c": "Option C: To remove all table records.",
+    "option_d": "Option D: To change the data type of a column.",
+    "correct_answer": "B",
+    "explanation": "An index helps the database locate records more efficiently. However, indexes require storage and can add overhead to INSERT, UPDATE and DELETE operations.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:07:50.293Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 45,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which SQL command permanently saves the changes made by a transaction?",
+    "option_a": "Option A: ROLLBACK",
+    "option_b": "Option B: DELETE",
+    "option_c": "Option C: COMMIT",
+    "option_d": "Option D: SAVEPOINT",
+    "correct_answer": "C",
+    "explanation": "COMMIT permanently saves the changes made by the current transaction. ROLLBACK undoes uncommitted changes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:10:34.936Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 46,
+  "fields": {
+    "subject": "dbms",
+    "question": "Which SQL command permanently saves the changes made by a transaction?",
+    "option_a": "Option A: ROLLBACK",
+    "option_b": "Option B: DELETE",
+    "option_c": "Option C: COMMIT",
+    "option_d": "Option D: SAVEPOINT",
+    "correct_answer": "C",
+    "explanation": "COMMIT permanently saves the changes made by the current transaction. ROLLBACK undoes uncommitted changes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:12:06.824Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 47,
+  "fields": {
+    "subject": "oops",
+    "question": "Which of the following is NOT a fundamental principle of Object-Oriented Programming (OOP)?",
+    "option_a": "Option A: Encapsulation",
+    "option_b": "Option B: Inheritance",
+    "option_c": "Option C: Polymorphism",
+    "option_d": "Option D: Compilation",
+    "correct_answer": "D",
+    "explanation": "The four commonly recognized OOP principles are Encapsulation, Inheritance, Polymorphism and Abstraction. Compilation is a process of translating source code, not an OOP principle.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:13:55.866Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 48,
+  "fields": {
+    "subject": "oops",
+    "question": "Which of the following is NOT a fundamental principle of Object-Oriented Programming (OOP)?",
+    "option_a": "Option A: Encapsulation",
+    "option_b": "Option B: Inheritance",
+    "option_c": "Option C: Polymorphism",
+    "option_d": "Option D: Compilation",
+    "correct_answer": "D",
+    "explanation": "The four commonly recognized OOP principles are Encapsulation, Inheritance, Polymorphism and Abstraction. Compilation is a process of translating source code, not an OOP principle.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:14:01.446Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 49,
+  "fields": {
+    "subject": "oops",
+    "question": "What is the main purpose of encapsulation in OOP?",
+    "option_a": "Option A: To execute multiple methods simultaneously.",
+    "option_b": "Option B: To combine data and methods into a single unit and control access to them.",
+    "option_c": "Option C: To create multiple objects automatically.",
+    "option_d": "Option D: To convert one class into another class.",
+    "correct_answer": "B",
+    "explanation": "Encapsulation combines data (attributes) and methods inside a class. Access to internal data can be controlled through methods and access restrictions.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:15:38.260Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 50,
+  "fields": {
+    "subject": "oops",
+    "question": "Which type of inheritance occurs when one child class inherits from two parent classes?",
+    "option_a": "Option A: Single Inheritance",
+    "option_b": "Option B: Multilevel Inheritance",
+    "option_c": "Option C: Multiple Inheritance",
+    "option_d": "Option D: Hierarchical Inheritance",
+    "correct_answer": "C",
+    "explanation": "Multiple inheritance allows a child class to inherit attributes and methods from more than one parent class. Python supports multiple inheritance.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:16:58.443Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 51,
+  "fields": {
+    "subject": "oops",
+    "question": "Which type of inheritance occurs when one child class inherits from two parent classes?",
+    "option_a": "Option A: Single Inheritance",
+    "option_b": "Option B: Multilevel Inheritance",
+    "option_c": "Option C: Multiple Inheritance",
+    "option_d": "Option D: Hierarchical Inheritance",
+    "correct_answer": "C",
+    "explanation": "Multiple inheritance allows a child class to inherit attributes and methods from more than one parent class. Python supports multiple inheritance.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:17:08.565Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 52,
+  "fields": {
+    "subject": "oops",
+    "question": "Which type of inheritance occurs when one child class inherits from two parent classes?",
+    "option_a": "Option A: Single Inheritance",
+    "option_b": "Option B: Multilevel Inheritance",
+    "option_c": "Option C: Multiple Inheritance",
+    "option_d": "Option D: Hierarchical Inheritance",
+    "correct_answer": "C",
+    "explanation": "Multiple inheritance allows a child class to inherit attributes and methods from more than one parent class. Python supports multiple inheritance.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:17:14.174Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 53,
+  "fields": {
+    "subject": "oops",
+    "question": "What does polymorphism mean in Object-Oriented Programming?",
+    "option_a": "Option A: One class can contain only one method.",
+    "option_b": "Option B: One interface or method name can represent different behaviours.",
+    "option_c": "Option C: Hiding all data from users.",
+    "option_d": "Option D: Creating only one object from a class.",
+    "correct_answer": "B",
+    "explanation": "Polymorphism means \"many forms\". The same method name or interface can produce different behaviours depending on the object or implementation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:20:36.908Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 54,
+  "fields": {
+    "subject": "oops",
+    "question": "What does polymorphism mean in Object-Oriented Programming?",
+    "option_a": "Option A: One class can contain only one method.",
+    "option_b": "Option B: One interface or method name can represent different behaviours.",
+    "option_c": "Option C: Hiding all data from users.",
+    "option_d": "Option D: Creating only one object from a class.",
+    "correct_answer": "B",
+    "explanation": "Polymorphism means \"many forms\". The same method name or interface can produce different behaviours depending on the object or implementation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:20:45.945Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 55,
+  "fields": {
+    "subject": "oops",
+    "question": "What does polymorphism mean in Object-Oriented Programming?",
+    "option_a": "Option A: One class can contain only one method.",
+    "option_b": "Option B: One interface or method name can represent different behaviours.",
+    "option_c": "Option C: Hiding all data from users.",
+    "option_d": "Option D: Creating only one object from a class.",
+    "correct_answer": "B",
+    "explanation": "Polymorphism means \"many forms\". The same method name or interface can produce different behaviours depending on the object or implementation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:20:49.557Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 56,
+  "fields": {
+    "subject": "oops",
+    "question": "What does polymorphism mean in Object-Oriented Programming?",
+    "option_a": "Option A: One class can contain only one method.",
+    "option_b": "Option B: One interface or method name can represent different behaviours.",
+    "option_c": "Option C: Hiding all data from users.",
+    "option_d": "Option D: Creating only one object from a class.",
+    "correct_answer": "B",
+    "explanation": "Polymorphism means \"many forms\". The same method name or interface can produce different behaviours depending on the object or implementation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:20:55.014Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 57,
+  "fields": {
+    "subject": "oops",
+    "question": "Which OOP concept hides implementation details and exposes only essential functionality?",
+    "option_a": "Option A: Inheritance",
+    "option_b": "Option B: Encapsulation",
+    "option_c": "Option C: Abstraction",
+    "option_d": "Option D: Polymorphism",
+    "correct_answer": "C",
+    "explanation": "Abstraction hides unnecessary implementation details and provides users with only the essential features of an object.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:22:31.171Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 58,
+  "fields": {
+    "subject": "oops",
+    "question": "Which OOP concept hides implementation details and exposes only essential functionality?",
+    "option_a": "Option A: Inheritance",
+    "option_b": "Option B: Encapsulation",
+    "option_c": "Option C: Abstraction",
+    "option_d": "Option D: Polymorphism",
+    "correct_answer": "C",
+    "explanation": "Abstraction hides unnecessary implementation details and provides users with only the essential features of an object.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:22:34.594Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 59,
+  "fields": {
+    "subject": "oops",
+    "question": "Which OOP concept hides implementation details and exposes only essential functionality?",
+    "option_a": "Option A: Inheritance",
+    "option_b": "Option B: Encapsulation",
+    "option_c": "Option C: Abstraction",
+    "option_d": "Option D: Polymorphism",
+    "correct_answer": "C",
+    "explanation": "Abstraction hides unnecessary implementation details and provides users with only the essential features of an object.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:22:38.180Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 60,
+  "fields": {
+    "subject": "oops",
+    "question": "In Python, which special method is commonly used to initialize an object's attributes?",
+    "option_a": "Option A: __start__()",
+    "option_b": "Option B: __init__()",
+    "option_c": "Option C: __main__()",
+    "option_d": "Option D: __create__()",
+    "correct_answer": "B",
+    "explanation": "The __init__() method is called during object initialization and is commonly used to assign initial values to instance attributes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:23:35.217Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 61,
+  "fields": {
+    "subject": "oops",
+    "question": "In Python, which special method is commonly used to initialize an object's attributes?",
+    "option_a": "Option A: __start__()",
+    "option_b": "Option B: __init__()",
+    "option_c": "Option C: __main__()",
+    "option_d": "Option D: __create__()",
+    "correct_answer": "B",
+    "explanation": "The __init__() method is called during object initialization and is commonly used to assign initial values to instance attributes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:23:39.458Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 62,
+  "fields": {
+    "subject": "oops",
+    "question": "In Python, which special method is commonly used to initialize an object's attributes?",
+    "option_a": "Option A: __start__()",
+    "option_b": "Option B: __init__()",
+    "option_c": "Option C: __main__()",
+    "option_d": "Option D: __create__()",
+    "correct_answer": "B",
+    "explanation": "The __init__() method is called during object initialization and is commonly used to assign initial values to instance attributes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:23:41.913Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 63,
+  "fields": {
+    "subject": "oops",
+    "question": "In Python, which special method is commonly used to initialize an object's attributes?",
+    "option_a": "Option A: __start__()",
+    "option_b": "Option B: __init__()",
+    "option_c": "Option C: __main__()",
+    "option_d": "Option D: __create__()",
+    "correct_answer": "B",
+    "explanation": "The __init__() method is called during object initialization and is commonly used to assign initial values to instance attributes.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:23:46.829Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 64,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an Operating System?",
+    "option_a": "Option A: To design web pages",
+    "option_b": "Option B: To manage computer hardware and software resources",
+    "option_c": "Option C: To compile only Python programs",
+    "option_d": "Option D: To create database tables",
+    "correct_answer": "B",
+    "explanation": "An Operating System manages hardware resources, memory, processes, files and input/output devices. It provides an interface between users and computer hardware.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:26:29.468Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 65,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an Operating System?",
+    "option_a": "Option A: To design web pages",
+    "option_b": "Option B: To manage computer hardware and software resources",
+    "option_c": "Option C: To compile only Python programs",
+    "option_d": "Option D: To create database tables",
+    "correct_answer": "B",
+    "explanation": "An Operating System manages hardware resources, memory, processes, files and input/output devices. It provides an interface between users and computer hardware.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:26:33.112Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 66,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an Operating System?",
+    "option_a": "Option A: To design web pages",
+    "option_b": "Option B: To manage computer hardware and software resources",
+    "option_c": "Option C: To compile only Python programs",
+    "option_d": "Option D: To create database tables",
+    "correct_answer": "B",
+    "explanation": "An Operating System manages hardware resources, memory, processes, files and input/output devices. It provides an interface between users and computer hardware.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:26:36.763Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 67,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an Operating System?",
+    "option_a": "Option A: To design web pages",
+    "option_b": "Option B: To manage computer hardware and software resources",
+    "option_c": "Option C: To compile only Python programs",
+    "option_d": "Option D: To create database tables",
+    "correct_answer": "B",
+    "explanation": "An Operating System manages hardware resources, memory, processes, files and input/output devices. It provides an interface between users and computer hardware.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:26:39.986Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 68,
+  "fields": {
+    "subject": "os",
+    "question": "What is the primary function of an Operating System?",
+    "option_a": "Option A: To design web pages",
+    "option_b": "Option B: To manage computer hardware and software resources",
+    "option_c": "Option C: To compile only Python programs",
+    "option_d": "Option D: To create database tables",
+    "correct_answer": "B",
+    "explanation": "An Operating System manages hardware resources, memory, processes, files and input/output devices. It provides an interface between users and computer hardware.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:26:43.296Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 69,
+  "fields": {
+    "subject": "os",
+    "question": "Which Operating System allows multiple users to access a computer system simultaneously?",
+    "option_a": "Option A: Single-user OS",
+    "option_b": "Option B: Multi-user OS",
+    "option_c": "Option C: Batch OS",
+    "option_d": "Option D: Embedded OS",
+    "correct_answer": "B",
+    "explanation": "A multi-user operating system allows multiple users to access system resources concurrently while managing their permissions and resource allocation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:27:40.830Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 70,
+  "fields": {
+    "subject": "os",
+    "question": "Which Operating System allows multiple users to access a computer system simultaneously?",
+    "option_a": "Option A: Single-user OS",
+    "option_b": "Option B: Multi-user OS",
+    "option_c": "Option C: Batch OS",
+    "option_d": "Option D: Embedded OS",
+    "correct_answer": "B",
+    "explanation": "A multi-user operating system allows multiple users to access system resources concurrently while managing their permissions and resource allocation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:27:45.801Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 71,
+  "fields": {
+    "subject": "os",
+    "question": "Which Operating System allows multiple users to access a computer system simultaneously?",
+    "option_a": "Option A: Single-user OS",
+    "option_b": "Option B: Multi-user OS",
+    "option_c": "Option C: Batch OS",
+    "option_d": "Option D: Embedded OS",
+    "correct_answer": "B",
+    "explanation": "A multi-user operating system allows multiple users to access system resources concurrently while managing their permissions and resource allocation.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:27:49.935Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 72,
+  "fields": {
+    "subject": "os",
+    "question": "What is the kernel in an Operating System?",
+    "option_a": "Option A: A text editor",
+    "option_b": "Option B: The core component that manages system resources",
+    "option_c": "Option C: A database management tool",
+    "option_d": "Option D: A programming language",
+    "correct_answer": "B",
+    "explanation": "The kernel is the central component of an Operating System. It manages processes, memory, devices and communication between hardware and software.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:28:38.671Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 73,
+  "fields": {
+    "subject": "os",
+    "question": "What is the kernel in an Operating System?",
+    "option_a": "Option A: A text editor",
+    "option_b": "Option B: The core component that manages system resources",
+    "option_c": "Option C: A database management tool",
+    "option_d": "Option D: A programming language",
+    "correct_answer": "B",
+    "explanation": "The kernel is the central component of an Operating System. It manages processes, memory, devices and communication between hardware and software.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:28:41.961Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 74,
+  "fields": {
+    "subject": "os",
+    "question": "What is the kernel in an Operating System?",
+    "option_a": "Option A: A text editor",
+    "option_b": "Option B: The core component that manages system resources",
+    "option_c": "Option C: A database management tool",
+    "option_d": "Option D: A programming language",
+    "correct_answer": "B",
+    "explanation": "The kernel is the central component of an Operating System. It manages processes, memory, devices and communication between hardware and software.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:28:47.801Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 75,
+  "fields": {
+    "subject": "cn",
+    "question": "How many layers are present in the OSI reference model?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 7",
+    "option_d": "Option D: 8",
+    "correct_answer": "C",
+    "explanation": "The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:30:13.801Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 76,
+  "fields": {
+    "subject": "cn",
+    "question": "How many layers are present in the OSI reference model?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 7",
+    "option_d": "Option D: 8",
+    "correct_answer": "C",
+    "explanation": "The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:30:17.089Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 77,
+  "fields": {
+    "subject": "cn",
+    "question": "How many layers are present in the OSI reference model?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 7",
+    "option_d": "Option D: 8",
+    "correct_answer": "C",
+    "explanation": "The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:30:21.303Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 78,
+  "fields": {
+    "subject": "cn",
+    "question": "How many layers are present in the OSI reference model?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 7",
+    "option_d": "Option D: 8",
+    "correct_answer": "C",
+    "explanation": "The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:30:24.767Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 79,
+  "fields": {
+    "subject": "cn",
+    "question": "How many layers are present in the OSI reference model?",
+    "option_a": "Option A: 4",
+    "option_b": "Option B: 5",
+    "option_c": "Option C: 7",
+    "option_d": "Option D: 8",
+    "correct_answer": "C",
+    "explanation": "The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:30:29.193Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 80,
+  "fields": {
+    "subject": "cn",
+    "question": "Which transport layer protocol provides reliable and connection-oriented communication?",
+    "option_a": "Option A: UDP",
+    "option_b": "Option B: TCP",
+    "option_c": "Option C: IP",
+    "option_d": "Option D: ARP",
+    "correct_answer": "B",
+    "explanation": "TCP provides reliable, connection-oriented communication using sequencing, acknowledgements and retransmission mechanisms.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:31:24.774Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 81,
+  "fields": {
+    "subject": "cn",
+    "question": "Which transport layer protocol provides reliable and connection-oriented communication?",
+    "option_a": "Option A: UDP",
+    "option_b": "Option B: TCP",
+    "option_c": "Option C: IP",
+    "option_d": "Option D: ARP",
+    "correct_answer": "B",
+    "explanation": "TCP provides reliable, connection-oriented communication using sequencing, acknowledgements and retransmission mechanisms.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:31:27.421Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 82,
+  "fields": {
+    "subject": "cn",
+    "question": "Which transport layer protocol provides reliable and connection-oriented communication?",
+    "option_a": "Option A: UDP",
+    "option_b": "Option B: TCP",
+    "option_c": "Option C: IP",
+    "option_d": "Option D: ARP",
+    "correct_answer": "B",
+    "explanation": "TCP provides reliable, connection-oriented communication using sequencing, acknowledgements and retransmission mechanisms.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:31:30.780Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 83,
+  "fields": {
+    "subject": "cn",
+    "question": "Which transport layer protocol provides reliable and connection-oriented communication?",
+    "option_a": "Option A: UDP",
+    "option_b": "Option B: TCP",
+    "option_c": "Option C: IP",
+    "option_d": "Option D: ARP",
+    "correct_answer": "B",
+    "explanation": "TCP provides reliable, connection-oriented communication using sequencing, acknowledgements and retransmission mechanisms.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:31:34.994Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 84,
+  "fields": {
+    "subject": "cn",
+    "question": "What is the size of an IPv4 address?",
+    "option_a": "Option A: 16 bits",
+    "option_b": "Option B: 32 bits",
+    "option_c": "Option C: 64 bits",
+    "option_d": "Option D: 128 bits",
+    "correct_answer": "B",
+    "explanation": "IPv4 addresses are 32 bits long and are commonly represented in dotted-decimal notation, such as 192.168.1.1.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:32:33.507Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 85,
+  "fields": {
+    "subject": "cn",
+    "question": "What is the size of an IPv4 address?",
+    "option_a": "Option A: 16 bits",
+    "option_b": "Option B: 32 bits",
+    "option_c": "Option C: 64 bits",
+    "option_d": "Option D: 128 bits",
+    "correct_answer": "B",
+    "explanation": "IPv4 addresses are 32 bits long and are commonly represented in dotted-decimal notation, such as 192.168.1.1.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:32:36.548Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 86,
+  "fields": {
+    "subject": "cn",
+    "question": "What is the size of an IPv4 address?",
+    "option_a": "Option A: 16 bits",
+    "option_b": "Option B: 32 bits",
+    "option_c": "Option C: 64 bits",
+    "option_d": "Option D: 128 bits",
+    "correct_answer": "B",
+    "explanation": "IPv4 addresses are 32 bits long and are commonly represented in dotted-decimal notation, such as 192.168.1.1.",
+    "difficulty": "easy",
+    "created_at": "2026-11-05T17:32:39.603Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 87,
+  "fields": {
+    "subject": "cn",
+    "question": "At which OSI layer is a MAC address primarily used for communication?",
+    "option_a": "Option A: Physical Layer",
+    "option_b": "Option B: Data Link Layer",
+    "option_c": "Option C: Network Layer",
+    "option_d": "Option D: Transport Layer",
+    "correct_answer": "B",
+    "explanation": "MAC addresses are used at the Data Link Layer for communication within a local network segment.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:33:46.425Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 88,
+  "fields": {
+    "subject": "cn",
+    "question": "At which OSI layer is a MAC address primarily used for communication?",
+    "option_a": "Option A: Physical Layer",
+    "option_b": "Option B: Data Link Layer",
+    "option_c": "Option C: Network Layer",
+    "option_d": "Option D: Transport Layer",
+    "correct_answer": "B",
+    "explanation": "MAC addresses are used at the Data Link Layer for communication within a local network segment.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:33:49.045Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 89,
+  "fields": {
+    "subject": "cn",
+    "question": "At which OSI layer is a MAC address primarily used for communication?",
+    "option_a": "Option A: Physical Layer",
+    "option_b": "Option B: Data Link Layer",
+    "option_c": "Option C: Network Layer",
+    "option_d": "Option D: Transport Layer",
+    "correct_answer": "B",
+    "explanation": "MAC addresses are used at the Data Link Layer for communication within a local network segment.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:33:51.972Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 90,
+  "fields": {
+    "subject": "cn",
+    "question": "Which technology is commonly used by HTTPS to provide encrypted communication between a browser and a web server?",
+    "option_a": "Option A: FTP",
+    "option_b": "Option B: DNS",
+    "option_c": "Option C: TLS",
+    "option_d": "Option D: DHCP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses TLS (Transport Layer Security) to encrypt communication and provide authentication and data integrity between clients and servers.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:34:45.110Z",
+    "companies": [
+      1
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 91,
+  "fields": {
+    "subject": "cn",
+    "question": "Which technology is commonly used by HTTPS to provide encrypted communication between a browser and a web server?",
+    "option_a": "Option A: FTP",
+    "option_b": "Option B: DNS",
+    "option_c": "Option C: TLS",
+    "option_d": "Option D: DHCP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses TLS (Transport Layer Security) to encrypt communication and provide authentication and data integrity between clients and servers.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:34:49.999Z",
+    "companies": [
+      2
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 92,
+  "fields": {
+    "subject": "cn",
+    "question": "Which technology is commonly used by HTTPS to provide encrypted communication between a browser and a web server?",
+    "option_a": "Option A: FTP",
+    "option_b": "Option B: DNS",
+    "option_c": "Option C: TLS",
+    "option_d": "Option D: DHCP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses TLS (Transport Layer Security) to encrypt communication and provide authentication and data integrity between clients and servers.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:34:53.710Z",
+    "companies": [
+      3
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 93,
+  "fields": {
+    "subject": "cn",
+    "question": "Which technology is commonly used by HTTPS to provide encrypted communication between a browser and a web server?",
+    "option_a": "Option A: FTP",
+    "option_b": "Option B: DNS",
+    "option_c": "Option C: TLS",
+    "option_d": "Option D: DHCP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses TLS (Transport Layer Security) to encrypt communication and provide authentication and data integrity between clients and servers.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:34:56.524Z",
+    "companies": [
+      4
+    ]
+  }
+},
+{
+  "model": "placements.technicalquestion",
+  "pk": 94,
+  "fields": {
+    "subject": "cn",
+    "question": "Which technology is commonly used by HTTPS to provide encrypted communication between a browser and a web server?",
+    "option_a": "Option A: FTP",
+    "option_b": "Option B: DNS",
+    "option_c": "Option C: TLS",
+    "option_d": "Option D: DHCP",
+    "correct_answer": "C",
+    "explanation": "HTTPS uses TLS (Transport Layer Security) to encrypt communication and provide authentication and data integrity between clients and servers.",
+    "difficulty": "medium",
+    "created_at": "2026-11-05T17:34:59.562Z",
+    "companies": [
+      5
+    ]
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 1,
+  "fields": {
+    "title": "Reverse a String",
+    "description": "Write a Python program to reverse a given string without using the built-in reversed() function.",
+    "input_format": "A single string.",
+    "output_format": "Print the reversed string.",
+    "sample_input": "hello",
+    "sample_output": "olleh",
+    "difficulty": "easy",
+    "constraints": "1 <= length of string <= 1000",
+    "created_at": "2026-10-31T06:55:15.697Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 2,
+  "fields": {
+    "title": "Check Palindrome Number",
+    "description": "Write a Python program to check whether a given integer is a palindrome. A palindrome number reads the same forward and backward.",
+    "input_format": "A single integer N.",
+    "output_format": "Print \"Palindrome\" if the number is a palindrome; otherwise print \"Not Palindrome\".",
+    "sample_input": "121",
+    "sample_output": "Palindrome",
+    "difficulty": "easy",
+    "constraints": "0 <= N <= 1000000000",
+    "created_at": "2026-10-31T06:56:03.606Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 3,
+  "fields": {
+    "title": "Check Prime Number",
+    "description": "Write a Python program to determine whether a given integer is a prime number. A prime number is greater than 1 and has exactly two positive divisors.",
+    "input_format": "A single integer N.",
+    "output_format": "Print \"Prime\" if N is prime; otherwise print \"Not Prime\".",
+    "sample_input": "17",
+    "sample_output": "Prime",
+    "difficulty": "easy",
+    "constraints": "0 <= N <= 100000",
+    "created_at": "2026-10-31T06:57:28.984Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 4,
+  "fields": {
+    "title": "Factorial of a Number",
+    "description": "Write a Python program to calculate the factorial of a given non-negative integer. The factorial of N is the product of all positive integers from 1 to N. The factorial of 0 is 1.",
+    "input_format": "A single non-negative integer N.",
+    "output_format": "Print the factorial of N.",
+    "sample_input": "5",
+    "sample_output": "120",
+    "difficulty": "easy",
+    "constraints": "0 <= N <= 20",
+    "created_at": "2026-10-31T06:58:12.674Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 5,
+  "fields": {
+    "title": "Fibonacci Series",
+    "description": "Write a Python program to print the first N terms of the Fibonacci series. The series starts with 0 and 1, and each subsequent term is the sum of the previous two terms.",
+    "input_format": "A single integer N representing the number of terms.",
+    "output_format": "Print the first N Fibonacci numbers separated by spaces.",
+    "sample_input": "7",
+    "sample_output": "0 1 1 2 3 5 8",
+    "difficulty": "easy",
+    "constraints": "1 <= N <= 50",
+    "created_at": "2026-10-31T06:58:54.238Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 6,
+  "fields": {
+    "title": "Find the Second Largest Element",
+    "description": "Write a Python program to find the second largest distinct element in an array. If there is no second largest distinct element, print \"Not Found\".",
+    "input_format": "The first line contains N.\r\nThe second line contains N space-separated integers.",
+    "output_format": "Print the second largest distinct element or \"Not Found\".",
+    "sample_input": "6\r\n10 20 30 40 30 20",
+    "sample_output": "30",
+    "difficulty": "medium",
+    "constraints": "1 <= N <= 1000\r\n-10000 <= array elements <= 10000",
+    "created_at": "2026-10-31T06:59:47.025Z"
+  }
+},
+{
+  "model": "placements.codingproblem",
+  "pk": 7,
+  "fields": {
+    "title": "Check Anagram Strings",
+    "description": "Write a Python program to check whether two given strings are anagrams. Two strings are anagrams if they contain the same characters with the same frequencies, ignoring letter case.",
+    "input_format": "The first line contains the first string.\r\nThe second line contains the second string.",
+    "output_format": "Print \"Anagram\" if both strings are anagrams; otherwise print \"Not Anagram\".",
+    "sample_input": "listen\r\nsilent",
+    "sample_output": "Anagram",
+    "difficulty": "medium",
+    "constraints": "1 <= length of each string <= 1000",
+    "created_at": "2026-10-31T07:00:32.370Z"
+  }
+},
+{
+  "model": "placements.codingtestcase",
+  "pk": 1,
+  "fields": {
+    "problem": 1,
+    "input_data": "hello",
+    "expected_output": "olleh",
+    "is_hidden": false,
+    "created_at": "2026-10-31T07:24:29.547Z"
+  }
+},
+{
+  "model": "placements.codingtestcase",
+  "pk": 2,
+  "fields": {
+    "problem": 1,
+    "input_data": "python",
+    "expected_output": "nohtyp",
+    "is_hidden": false,
+    "created_at": "2026-10-31T07:24:46.225Z"
+  }
+},
+{
+  "model": "placements.codingtestcase",
+  "pk": 3,
+  "fields": {
+    "problem": 1,
+    "input_data": "campus",
+    "expected_output": "supmac",
+    "is_hidden": false,
+    "created_at": "2026-10-31T07:25:03.355Z"
+  }
+},
+{
+  "model": "placements.codingtestcase",
+  "pk": 4,
+  "fields": {
+    "problem": 1,
+    "input_data": "computer",
+    "expected_output": "retupmoc",
+    "is_hidden": false,
+    "created_at": "2026-10-31T07:25:22.385Z"
+  }
+},
+{
+  "model": "placements.placementcompany",
+  "pk": 1,
+  "fields": {
+    "name": "Tata Consultancy Services",
+    "description": "Tata Consultancy Services (TCS) is a global IT services, consulting, and business solutions company. It provides opportunities for fresh graduates in software development, programming, testing, data analytics, and technology services.",
+    "aptitude_topics": "Number System, Percentages, Profit and Loss, Simple Interest, Compound Interest, Time and Work, Time Speed and Distance, Ratio and Proportion, Averages, Probability, Permutations and Combinations, Number Series, Coding-Decoding, Blood Relations, Direction Sense, Logical Reasoning, Verbal Ability, Reading Comprehension.",
+    "technical_topics": "Python Programming, C Programming, Java Fundamentals, Data Structures and Algorithms, Arrays, Strings, Searching and Sorting, Object-Oriented Programming, DBMS, SQL Queries, Joins, Normalization, Operating Systems, Computer Networks, HTML, CSS, JavaScript, Problem Solving.",
+    "interview_topics": "Self Introduction, Educational Background, Project Explanation, Python Programming Questions, OOP Concepts, SQL Queries, DBMS Concepts, Data Structures, Coding Problems, Problem-Solving Questions, Internship Experience, Strengths and Weaknesses, Career Goals, Teamwork, Communication Skills, HR Interview Questions.",
+    "website": "https://www.tcsion.com/",
+    "is_active": true,
+    "created_at": "2026-10-31T09:56:03.155Z"
+  }
+},
+{
+  "model": "placements.placementcompany",
+  "pk": 2,
+  "fields": {
+    "name": "Infosys",
+    "description": "Infosys is a global technology consulting and IT services company. It provides digital transformation, software engineering, cloud, and enterprise technology solutions. Fresh graduates can prepare for software development and technology-related roles.",
+    "aptitude_topics": "Quantitative Aptitude, Number System, Percentages, Profit and Loss, Ratio and Proportion, Averages, Time and Work, Time Speed and Distance, Simple and Compound Interest, Probability, Permutations and Combinations, Logical Reasoning, Puzzles, Seating Arrangements, Number Series, Data Interpretation, Verbal Ability, Sentence Correction, Reading Comprehension.",
+    "technical_topics": "Python, Java, C Programming, Data Structures, Algorithms, Arrays, Strings, Linked Lists, Stack, Queue, Searching, Sorting, Object-Oriented Programming, DBMS, SQL, Database Normalization, Operating Systems, Computer Networks, Software Engineering, Web Development Fundamentals.",
+    "interview_topics": "Self Introduction, Resume Explanation, Academic Projects, Internship Experience, Python Fundamentals, Java Fundamentals, OOP Concepts, SQL Queries, DBMS, Data Structures and Algorithms, Coding Challenges, Problem Solving, Technical Scenario Questions, Communication Skills, HR Questions.",
+    "website": "https://www.infosys.com/",
+    "is_active": true,
+    "created_at": "2026-10-31T09:59:26.940Z"
+  }
+},
+{
+  "model": "placements.placementcompany",
+  "pk": 3,
+  "fields": {
+    "name": "Wipro",
+    "description": "Wipro is a global technology services and consulting company that provides software development, cloud computing, cybersecurity, data analytics, and digital transformation solutions. Students can prepare for entry-level software engineering and IT roles.",
+    "aptitude_topics": "Quantitative Aptitude, Percentages, Profit and Loss, Ratio and Proportion, Averages, Time and Work, Time Speed and Distance, Number System, Simple Interest, Compound Interest, Probability, Logical Reasoning, Number Series, Coding-Decoding, Blood Relations, Direction Sense, Puzzles, Verbal Ability, Grammar, Vocabulary, Reading Comprehension.",
+    "technical_topics": "Python Programming, C Programming, Java Basics, Object-Oriented Programming, Data Structures, Arrays, Strings, Functions, Recursion, Algorithms, SQL, DBMS, Database Design, Operating Systems, Computer Networks, HTML, CSS, JavaScript, Software Development Life Cycle, Debugging.",
+    "interview_topics": "Self Introduction, Resume-Based Questions, Final-Year Project Explanation, Internship Experience, Programming Fundamentals, Python Coding, OOP Concepts, SQL Queries, DBMS, Data Structures, Problem Solving, Software Development Concepts, Teamwork, Adaptability, Communication Skills, HR Interview Questions.",
+    "website": "https://www.wipro.com/",
+    "is_active": true,
+    "created_at": "2026-10-31T10:01:57.535Z"
+  }
+},
+{
+  "model": "placements.placementcompany",
+  "pk": 4,
+  "fields": {
+    "name": "Cognizant",
+    "description": "Cognizant is a global professional services company providing IT consulting, digital engineering, software development, and business technology solutions. Fresh graduates can prepare for programming, technical assessment, and communication-based recruitment rounds.",
+    "aptitude_topics": "Numerical Ability, Percentages, Profit and Loss, Averages, Ratio and Proportion, Time and Work, Time Speed and Distance, Number Series, Probability, Permutations and Combinations, Logical Reasoning, Seating Arrangements, Puzzles, Coding-Decoding, Blood Relations, Data Interpretation, Verbal Ability, Grammar, Sentence Completion, Reading Comprehension.",
+    "technical_topics": "Python Programming, C Programming, Java, Data Structures and Algorithms, Arrays, Strings, Sorting and Searching, Recursion, Object-Oriented Programming, DBMS, SQL, Joins, Subqueries, Normalization, Operating Systems, Computer Networks, SDLC, Software Testing, HTML, CSS, JavaScript.",
+    "interview_topics": "Self Introduction, Resume Discussion, Academic Projects, Internship Experience, Python Programming, OOP Concepts, SQL Queries, Database Management Systems, Data Structures, Coding Problems, Logical Problem Solving, Software Engineering Basics, Project Challenges, Team Collaboration, Communication Skills, HR Questions.",
+    "website": "https://www.cognizant.com/in/en",
+    "is_active": true,
+    "created_at": "2026-10-31T10:02:51.439Z"
+  }
+},
+{
+  "model": "placements.placementcompany",
+  "pk": 5,
+  "fields": {
+    "name": "Zoho",
+    "description": "Zoho is a software product company that develops business applications, cloud-based software, and enterprise solutions. Students interested in software engineering can focus on programming fundamentals, logical thinking, data structures, algorithms, and practical problem solving.",
+    "aptitude_topics": "Logical Reasoning, Quantitative Aptitude, Number Series, Pattern Recognition, Puzzles, Mathematical Reasoning, Percentages, Ratios, Averages, Probability, Permutations and Combinations, Time and Work, Coding-Decoding, Analytical Thinking, Problem Solving.",
+    "technical_topics": "C Programming, Python Programming, Java Fundamentals, Data Structures, Arrays, Strings, Linked Lists, Stack, Queue, Trees, Searching, Sorting, Recursion, Algorithms, Object-Oriented Programming, DBMS, SQL Queries, Operating Systems, Computer Networks, Programming Logic, Debugging.",
+    "interview_topics": "Self Introduction, Programming Fundamentals, C and Python Coding, Logical Problem Solving, Data Structures and Algorithms, String Manipulation, Array Problems, Pattern Programs, Recursion, SQL Queries, OOP Concepts, Project Explanation, Debugging Skills, Technical Discussion, Problem-Solving Approach, HR Interview Questions.",
+    "website": "https://www.zoho.com/",
+    "is_active": true,
+    "created_at": "2026-10-31T10:03:38.077Z"
+  }
+}
+]

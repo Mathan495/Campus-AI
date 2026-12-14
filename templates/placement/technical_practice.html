@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Technical Test | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111b2e;
+            --card: #162238;
+            --border: #263650;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #101a2d;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        .theme-btn {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px 18px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .quiz-header {
+            background: linear-gradient(120deg, #30205f, #5533a5, #43318b);
+            border: 1px solid rgba(167, 139, 250, .25);
+            border-radius: 18px;
+            padding: 25px 28px;
+            margin-bottom: 22px;
+        }
+
+        .quiz-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,.13);
+            color: #e9ddff;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .quiz-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .quiz-header p {
+            color: #e0d7ff;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .instruction-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 13px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .instruction-card i {
+            color: var(--primary-light);
+            font-size: 17px;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 17px;
+            transition: border-color .2s;
+        }
+
+        .question-card:focus-within {
+            border-color: var(--primary);
+        }
+
+        .question-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .question-number {
+            min-width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139,92,246,.17);
+            color: #c4b5fd;
+            border: 1px solid rgba(139,92,246,.3);
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .question-title {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.7;
+            margin: 5px 0 0;
+        }
+
+        .option-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 49px;
+            padding: 12px 14px;
+            background: #101a2d;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            color: #cbd5e1;
+            font-size: 12px;
+            line-height: 1.6;
+            transition: .2s;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: rgba(139,92,246,.08);
+        }
+
+        .option-label:has(input:checked) {
+            border-color: var(--primary);
+            background: rgba(139,92,246,.15);
+            color: white;
+        }
+
+        .option-label input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-letter {
+            color: var(--primary-light);
+            font-weight: 800;
+            min-width: 16px;
+        }
+
+        .submit-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 19px;
+            margin-top: 23px;
+        }
+
+        .submit-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: linear-gradient(135deg, #8b5cf6, #6d45d5);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #9b70ff, #7955e5);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 34px;
+            color: var(--primary-light);
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 13px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: #ffffff;
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .back-link:hover {
+            color: #6d45d5;
+        }
+
+        body.light-theme .question-title {
+            color: #172033;
+        }
+
+        body.light-theme .option-label {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        body.light-theme .option-label:has(input:checked) {
+            background: #f0eaff;
+            color: #4c1d95;
+        }
+
+        body.light-theme .option-label:hover {
+            background: #f5f0ff;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding-top: 23px;
+            }
+
+            .quiz-header {
+                padding: 21px;
+            }
+
+            .quiz-header h1 {
+                font-size: 21px;
+            }
+
+            .question-card {
+                padding: 17px;
+            }
+
+            .option-list {
+                grid-template-columns: 1fr;
+            }
+
+            .submit-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .submit-btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            Campus<span>AI</span>
+        </a>
+
+        <button class="theme-btn" id="themeToggle" type="button"
+                aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<main class="main-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:technical_home' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Technical Subjects
+    </a>
+
+    <!-- Header -->
+    <section class="quiz-header">
+
+        <span class="quiz-label">
+            <i class="bi bi-code-slash"></i>
+            Technical Preparation
+        </span>
+
+        <h1>Technical MCQ Test</h1>
+
+        <p>
+            Answer the questions and evaluate your technical knowledge.
+            Choose the best answer for each question.
+        </p>
+
+        <div class="mt-3">
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">
+                <i class="bi bi-book-half me-1"></i>
+                Subject: {{ subject|upper }}
+            </span>
+        </div>
+
+    </section>
+
+    <div class="instruction-card">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>
+            Select one answer for each question. Review your selections before submitting the test.
+        </span>
+    </div>
+
+    {% if questions %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <section class="question-card">
+
+            <div class="question-top">
+
+                <div class="question-number">
+                    {{ forloop.counter }}
+                </div>
+
+                <h2 class="question-title">
+                    {{ question.question }}
+                </h2>
+
+            </div>
+
+            <div class="option-list">
+
+                <label class="option-label">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="A"
+                           required>
+                    <span class="option-letter">A.</span>
+                    <span>{{ question.option_a }}</span>
+                </label>
+
+                <label class="option-label">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="B">
+                    <span class="option-letter">B.</span>
+                    <span>{{ question.option_b }}</span>
+                </label>
+
+                <label class="option-label">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="C">
+                    <span class="option-letter">C.</span>
+                    <span>{{ question.option_c }}</span>
+                </label>
+
+                <label class="option-label">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="D">
+                    <span class="option-letter">D.</span>
+                    <span>{{ question.option_d }}</span>
+                </label>
+
+            </div>
+
+        </section>
+
+        {% endfor %}
+
+        <div class="submit-section">
+
+            <p class="submit-note">
+                <i class="bi bi-check-circle me-1"></i>
+                Make sure you have answered all questions.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Submit Test
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </form>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i class="bi bi-clipboard-x"></i>
+        <h3>No Questions Available</h3>
+        <p>There are currently no questions available for this subject.</p>
+    </div>
+
+    {% endif %}
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

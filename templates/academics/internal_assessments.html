@@ -1,0 +1,414 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Assessments | CampusAI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f7f8fc;
+            color: #1e293b;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .assessment-container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .assessment-heading {
+            margin-bottom: 25px;
+        }
+
+        .assessment-heading .tag {
+            color: #635bdb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .assessment-heading h1 {
+            color: #172554;
+            font-size: 27px;
+            margin: 10px 0;
+        }
+
+        .assessment-heading p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .assessment-card {
+            background: #fff;
+            border: 1px solid #e5e9f1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .03);
+        }
+
+        .assessment-card h2 {
+            color: #172554;
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .card-description {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 22px;
+        }
+
+        .assessment-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .assessment-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #dce2eb;
+            border-radius: 8px;
+            background: #fff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-control:focus {
+            border-color: #635bdb;
+            box-shadow: 0 0 0 3px rgba(99, 91, 219, .1);
+        }
+
+        .assessment-group textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .assessment-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .assessment-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        .assessment-table th {
+            background: #f5f6fb;
+            color: #64748b;
+            padding: 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .assessment-table td {
+            padding: 14px;
+            border-bottom: 1px solid #edf0f5;
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .assessment-table tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .subject-code {
+            color: #635bdb;
+            font-weight: 700;
+        }
+
+        .percentage {
+            font-weight: 700;
+            color: #15966b;
+        }
+
+        .assessment-message {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            background: #ecfdf3;
+            border: 1px solid #c8ead8;
+            border-radius: 8px;
+            color: #18734d;
+            font-size: 13px;
+        }
+
+        .assessment-error {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .assessment-empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        .assessment-empty h3 {
+            color: #334155;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .assessment-empty p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .save-btn {
+            margin-top: 22px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        @media(max-width: 650px) {
+            .assessment-container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .assessment-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-card {
+                padding: 18px;
+            }
+
+            .assessment-heading h1 {
+                font-size: 23px;
+            }
+
+            .navigation a {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="{% url 'accounts:dashboard' %}" class="logo">
+        <span class="logo-icon">C</span>
+        Campus<span>AI</span>
+    </a>
+
+    <a href="{% url 'academics:dashboard' %}" class="btn btn-small">
+        Academic Dashboard
+    </a>
+</header>
+
+<main class="assessment-container">
+
+    <!-- Page Heading -->
+    <div class="assessment-heading">
+        <span class="tag">ACADEMIC MANAGEMENT</span>
+        <h1>Internal Assessment Management</h1>
+        <p>
+            Semester {{ semester.semester_number }}
+            · {{ semester.academic_year }}
+        </p>
+    </div>
+
+    <!-- Messages -->
+    {% for message in messages %}
+        <div class="assessment-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <!-- Add Assessment Form -->
+    <section class="assessment-card">
+
+        <h2>Add Internal Assessment</h2>
+        <p class="card-description">
+            Enter your subject-wise assessment details below.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="assessment-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="assessment-form-grid">
+
+                <div class="assessment-group">
+                    <label for="{{ form.subject.id_for_label }}">Select Subject</label>
+                    {{ form.subject }}
+                    {% for error in form.subject.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="assessment-group">
+                    <label for="{{ form.assessment_type.id_for_label }}">Assessment Type</label>
+                    {{ form.assessment_type }}
+                    {% for error in form.assessment_type.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="assessment-group">
+                    <label for="{{ form.marks_obtained.id_for_label }}">Marks Obtained</label>
+                    {{ form.marks_obtained }}
+                    {% for error in form.marks_obtained.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="assessment-group">
+                    <label for="{{ form.maximum_marks.id_for_label }}">Maximum Marks</label>
+                    {{ form.maximum_marks }}
+                    {% for error in form.maximum_marks.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="assessment-group">
+                    <label for="{{ form.assessment_date.id_for_label }}">Assessment Date</label>
+                    {{ form.assessment_date }}
+                    {% for error in form.assessment_date.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="assessment-group">
+                    <label for="{{ form.remarks.id_for_label }}">Remarks</label>
+                    {{ form.remarks }}
+                    {% for error in form.remarks.errors %}
+                        <div class="assessment-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn save-btn">
+                Save Assessment &rarr;
+            </button>
+        </form>
+    </section>
+
+    <!-- Assessment History -->
+    <section class="assessment-card">
+
+        <h2>Assessment History</h2>
+        <p class="card-description">
+            Your saved subject-wise internal assessment records.
+        </p>
+
+        {% if assessments %}
+
+            <div class="assessment-table-wrapper">
+                <table class="assessment-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Assessment</th>
+                            <th>Obtained</th>
+                            <th>Maximum</th>
+                            <th>Percentage</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in assessments %}
+                            <tr>
+                                <td>
+                                    <span class="subject-code">
+                                        {{ item.subject.subject_code }}
+                                    </span>
+                                    <br>
+                                    {{ item.subject.subject_name }}
+                                </td>
+                                <td>{{ item.get_assessment_type_display }}</td>
+                                <td>{{ item.marks_obtained }}</td>
+                                <td>{{ item.maximum_marks }}</td>
+                                <td class="percentage">{{ item.percentage }}%</td>
+                                <td>{{ item.assessment_date|default:"Not provided" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="assessment-empty">
+                <h3>No Assessment Records</h3>
+                <p>Add your first internal assessment to get started.</p>
+            </div>
+
+        {% endif %}
+    </section>
+
+    <!-- Navigation -->
+    <div class="navigation">
+
+        <a href="{% url 'academics:semester_detail' semester.id %}"
+           class="btn btn-small">
+            &larr; Semester Results
+        </a>
+
+        <a href="{% url 'academics:dashboard' %}"
+           class="btn btn-small">
+            Academic Dashboard
+        </a>
+
+        <a href="{% url 'academics:assessment_analytics' semester.id %}"
+           class="btn btn-small">
+            View Performance Analytics &rarr;
+        </a>
+
+    </div>
+
+</main>
+
+<script>
+    // Apply consistent styling to Django form fields.
+    document.querySelectorAll(
+        '.assessment-group input, .assessment-group select, .assessment-group textarea'
+    ).forEach(function(field) {
+        field.classList.add('form-control');
+    });
+</script>
+
+</body>
+</html>

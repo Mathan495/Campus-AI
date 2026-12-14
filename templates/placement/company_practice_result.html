@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ company.name }} Quiz Results | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #141c30;
+            --surface-light: #1c2741;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(11,16,32,.95);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--purple-light);
+        }
+
+        .page-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 20px 55px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: var(--purple-light);
+        }
+
+        /* Result Hero */
+        .result-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #5126a8, #7044d5 55%, #4338ca);
+            margin-bottom: 25px;
+        }
+
+        .result-hero::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            right: 7%;
+            top: -125px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: rgba(255,255,255,.16);
+            color: white;
+            font-size: 25px;
+            margin-bottom: 17px;
+        }
+
+        .result-hero h1 {
+            font-size: clamp(23px, 4vw, 30px);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-hero p {
+            color: #e9ddff;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Score Card */
+        .score-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 27px 20px;
+            text-align: center;
+            margin-bottom: 23px;
+        }
+
+        .score-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .score-circle {
+            --score: 0%;
+            width: 158px;
+            height: 158px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: conic-gradient(
+                #a78bfa var(--score),
+                var(--surface-light) var(--score)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: var(--surface);
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 35px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text);
+        }
+
+        .score-result {
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .score-detail {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .feedback {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .feedback-success {
+            color: #86efac;
+            background: rgba(34,197,94,.12);
+            border: 1px solid rgba(34,197,94,.22);
+        }
+
+        .feedback-warning {
+            color: #fcd34d;
+            background: rgba(245,158,11,.12);
+            border: 1px solid rgba(245,158,11,.22);
+        }
+
+        .feedback-danger {
+            color: #fca5a5;
+            background: rgba(239,68,68,.12);
+            border: 1px solid rgba(239,68,68,.22);
+        }
+
+        /* Statistics */
+        .section-heading {
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 19px;
+            height: 100%;
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167,139,250,.35);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .icon-blue {
+            background: rgba(59,130,246,.15);
+            color: #60a5fa;
+        }
+
+        .icon-green {
+            background: rgba(34,197,94,.14);
+            color: #4ade80;
+        }
+
+        .icon-red {
+            background: rgba(239,68,68,.14);
+            color: #f87171;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        /* Answer Review */
+        .review-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0 16px;
+        }
+
+        .review-count {
+            background: rgba(139,92,246,.15);
+            color: #c4b5fd;
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 15px;
+            transition: .2s;
+        }
+
+        .result-card:hover {
+            border-color: rgba(167,139,250,.3);
+        }
+
+        .question-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: rgba(139,92,246,.16);
+            color: #c4b5fd;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .question-heading {
+            flex: 1;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.8;
+            margin: 2px 0 0;
+        }
+
+        .status-badge {
+            flex-shrink: 0;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-correct {
+            color: #86efac;
+            background: rgba(34,197,94,.13);
+        }
+
+        .status-incorrect {
+            color: #fca5a5;
+            background: rgba(239,68,68,.13);
+        }
+
+        .status-unanswered {
+            color: #cbd5e1;
+            background: rgba(148,163,184,.13);
+        }
+
+        .answer-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .answer-box {
+            padding: 13px;
+            border: 1px solid var(--border);
+            background: var(--surface-light);
+            border-radius: 9px;
+        }
+
+        .answer-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 7px;
+        }
+
+        .answer-value {
+            font-size: 12px;
+            font-weight: 650;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .correct-text {
+            color: #4ade80;
+        }
+
+        .wrong-text {
+            color: #f87171;
+        }
+
+        .neutral-text {
+            color: var(--muted);
+        }
+
+        .explanation {
+            padding: 14px;
+            margin-top: 14px;
+            border-radius: 9px;
+            background: rgba(59,130,246,.09);
+            border: 1px solid rgba(59,130,246,.18);
+        }
+
+        .explanation-heading {
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 750;
+            margin-bottom: 7px;
+        }
+
+        .explanation p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+            white-space: pre-line;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+        }
+
+        .empty-state i {
+            color: var(--purple-light);
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Navigation */
+        .navigation-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 27px;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .primary-button {
+            color: white;
+            background: var(--purple);
+            border: 1px solid var(--purple);
+        }
+
+        .primary-button:hover {
+            color: white;
+            background: #7c3aed;
+        }
+
+        .secondary-button {
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .secondary-button:hover {
+            color: white;
+            background: var(--surface-light);
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            padding-top: 35px;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --surface-light: #f1f3f9;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255,255,255,.96);
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .score-circle::before {
+            background: #ffffff;
+        }
+
+        body.light-theme .review-count {
+            color: #7e22ce;
+            background: #f3e8ff;
+        }
+
+        body.light-theme .explanation {
+            background: #eff6ff;
+        }
+
+        body.light-theme .secondary-button:hover {
+            color: var(--text);
+            background: #e2e8f0;
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                padding: 22px 14px 40px;
+            }
+
+            .result-hero {
+                padding: 23px 20px;
+            }
+
+            .score-card {
+                padding: 23px 15px;
+            }
+
+            .result-card {
+                padding: 17px;
+            }
+
+            .answer-section {
+                grid-template-columns: 1fr;
+            }
+
+            .question-top {
+                flex-wrap: wrap;
+            }
+
+            .navigation-panel {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            Campus<span>AI</span>
+        </a>
+
+        <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                id="themeToggle" type="button" aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:company_detail' company.id %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Company Preparation
+    </a>
+
+    <!-- Result Hero -->
+    <section class="result-hero">
+
+        <div class="hero-content">
+
+            <div class="result-icon">
+                <i class="bi bi-trophy-fill"></i>
+            </div>
+
+            <h1>Quiz Completed!</h1>
+
+            <p>
+                {{ company.name }} – {{ practice_type }} Practice
+                <br>
+                Your quiz performance and answer review are shown below.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Score Summary -->
+    <section class="score-card">
+
+        <div class="score-label">
+            Your Overall Score
+        </div>
+
+        <div class="score-circle" style="--score: {{ score }}%;">
+            <div class="score-value">{{ score }}%</div>
+        </div>
+
+        <h4 class="score-result">
+            {{ correct }} / {{ total }} Correct Answers
+        </h4>
+
+        <p class="score-detail">
+            You answered {{ correct }} out of {{ total }} questions correctly.
+        </p>
+
+        {% if score >= 80 %}
+
+            <div class="feedback feedback-success">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Excellent performance! Keep up the good work.
+            </div>
+
+        {% elif score >= 50 %}
+
+            <div class="feedback feedback-warning">
+                <i class="bi bi-lightbulb-fill me-2"></i>
+                Good effort! Continue practising to improve your score.
+            </div>
+
+        {% else %}
+
+            <div class="feedback feedback-danger">
+                <i class="bi bi-book-fill me-2"></i>
+                Keep practising. Review the explanations and try again.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Performance Statistics -->
+    <h5 class="section-heading">
+        <i class="bi bi-bar-chart-line text-primary me-2"></i>
+        Performance Overview
+    </h5>
+
+    <div class="row g-3">
+
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Questions</span>
+                    <div class="stat-icon icon-blue">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number">{{ total }}</div>
+
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Correct Answers</span>
+                    <div class="stat-icon icon-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number text-success">{{ correct }}</div>
+
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Incorrect Answers</span>
+                    <div class="stat-icon icon-red">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                </div>
+
+                <div class="stat-number text-danger" id="incorrectCount">--</div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Answer Review Heading -->
+    <div class="review-heading">
+
+        <div>
+            <h5 class="section-heading mb-1">
+                <i class="bi bi-clipboard-check text-primary me-2"></i>
+                Answer Review
+            </h5>
+
+            <p class="text-secondary small mb-0">
+                Review your answers and understand the correct solutions.
+            </p>
+        </div>
+
+        <span class="review-count">
+            <i class="bi bi-list-check me-1"></i>
+            {{ review|length }} Questions
+        </span>
+
+    </div>
+
+    <!-- Answer Review Cards -->
+    {% for item in review %}
+
+        <div class="result-card">
+
+            <div class="question-top">
+
+                <div class="question-number">
+                    {{ forloop.counter }}
+                </div>
+
+                <h6 class="question-heading">
+                    {{ item.question.question }}
+                </h6>
+
+                {% if item.is_correct %}
+
+                    <span class="status-badge status-correct">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Correct
+                    </span>
+
+                {% elif item.selected %}
+
+                    <span class="status-badge status-incorrect">
+                        <i class="bi bi-x-circle-fill me-1"></i>
+                        Incorrect
+                    </span>
+
+                {% else %}
+
+                    <span class="status-badge status-unanswered">
+                        <i class="bi bi-dash-circle me-1"></i>
+                        Unanswered
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="answer-section">
+
+                <!-- Student Answer -->
+                <div class="answer-box">
+
+                    <div class="answer-label">
+                        <i class="bi bi-person me-1"></i>
+                        Your Answer
+                    </div>
+
+                    {% if item.selected %}
+
+                        {% if item.is_correct %}
+
+                            <div class="answer-value correct-text">
+                                {{ item.selected }}
+                                <i class="bi bi-check-circle-fill ms-1"></i>
+                            </div>
+
+                        {% else %}
+
+                            <div class="answer-value wrong-text">
+                                {{ item.selected }}
+                                <i class="bi bi-x-circle-fill ms-1"></i>
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <div class="answer-value neutral-text">
+                            Not Answered
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Correct Answer -->
+                <div class="answer-box">
+
+                    <div class="answer-label">
+                        <i class="bi bi-check2-circle me-1"></i>
+                        Correct Answer
+                    </div>
+
+                    <div class="answer-value correct-text">
+                        {{ item.question.correct_answer }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Explanation -->
+            {% if item.question.explanation %}
+
+                <div class="explanation">
+
+                    <div class="explanation-heading">
+                        <i class="bi bi-lightbulb-fill me-1"></i>
+                        Explanation
+                    </div>
+
+                    <p>{{ item.question.explanation }}</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <i class="bi bi-clipboard-x d-block"></i>
+
+            <h6 class="fw-bold">No Answer Review Available</h6>
+
+            <p class="mb-0">
+                There are no answer details available for this quiz.
+            </p>
+        </div>
+
+    {% endfor %}
+
+    <!-- Navigation Buttons -->
+    <div class="navigation-panel">
+
+        <a href="{% url 'placements:company_detail' company.id %}"
+           class="nav-button primary-button">
+            <i class="bi bi-arrow-left"></i>
+            Company Preparation
+        </a>
+
+        <a href="{% url 'placements:company_preparation' %}"
+           class="nav-button secondary-button">
+            <i class="bi bi-buildings"></i>
+            Explore Other Companies
+        </a>
+
+        <a href="{% url 'placements:dashboard' %}"
+           class="nav-button secondary-button">
+            <i class="bi bi-grid"></i>
+            Placement Dashboard
+        </a>
+
+    </div>
+
+    <footer>
+        CampusAI &copy; 2026 · Your College Learning Assistant
+    </footer>
+
+</main>
+
+<script>
+    // Calculate incorrect answers using existing Django values.
+    const totalQuestions = Number("{{ total|default:0 }}");
+    const correctAnswers = Number("{{ correct|default:0 }}");
+
+    const incorrectAnswers = Math.max(
+        0,
+        totalQuestions - correctAnswers
+    );
+
+    document.getElementById("incorrectCount").textContent =
+        incorrectAnswers;
+
+    // Dark / Light Theme
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

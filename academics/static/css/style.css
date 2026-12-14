@@ -1,0 +1,47 @@
+
+/* CampusAI Academic Forms */
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172554;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    margin-top: 7px;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group .helptext {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+table th {
+    font-size: 13px;
+    color: #172554;
+}
+
+table td {
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .auth-card {
+        max-width: 100%;
+    }
+}

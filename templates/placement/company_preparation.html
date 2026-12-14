@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Company Preparation | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #141c30;
+            --surface-light: #1c2741;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(11,16,32,.95);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--purple-light);
+        }
+
+        .page-container {
+            max-width: 1120px;
+            margin: auto;
+            padding: 30px 20px 55px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: var(--purple-light);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 30px;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #5126a8, #7044d5 55%, #4338ca);
+            margin-bottom: 25px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            right: 8%;
+            top: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(23px, 4vw, 30px);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #e9ddff;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 650px;
+        }
+
+        .hero-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .performance-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .performance-link:hover {
+            color: white;
+            background: var(--purple);
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .company-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            transition: .25s ease;
+        }
+
+        .company-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167,139,250,.5);
+            box-shadow: 0 12px 28px rgba(0,0,0,.16);
+        }
+
+        .company-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .company-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c4b5fd;
+            background: rgba(139,92,246,.17);
+            border: 1px solid rgba(167,139,250,.15);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .company-label {
+            color: var(--muted);
+            background: var(--surface-light);
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .company-name {
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 750;
+            margin: 18px 0 8px;
+            word-break: break-word;
+        }
+
+        .company-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 65px;
+            margin-bottom: 17px;
+        }
+
+        .card-divider {
+            border-color: var(--border);
+            margin: 0 0 16px;
+            opacity: 1;
+        }
+
+        .topics-title {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 11px;
+        }
+
+        .topic-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .topic-badge {
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .badge-aptitude {
+            color: #93c5fd;
+            background: rgba(59,130,246,.14);
+        }
+
+        .badge-technical {
+            color: #86efac;
+            background: rgba(34,197,94,.13);
+        }
+
+        .badge-interview {
+            color: #fcd34d;
+            background: rgba(245,158,11,.13);
+        }
+
+        .view-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: auto;
+            background: var(--purple);
+            color: white;
+            border: 1px solid var(--purple);
+            border-radius: 9px;
+            padding: 11px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .view-button:hover {
+            background: #7c3aed;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 15px;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 17px;
+            border-radius: 16px;
+            color: var(--purple-light);
+            background: rgba(139,92,246,.15);
+            font-size: 27px;
+        }
+
+        .empty-state h5 {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            padding-top: 35px;
+        }
+
+        /* Light theme */
+        body.light-theme {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --surface-light: #edf0f7;
+            --border: #e2e8f0;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255,255,255,.96);
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .company-card:hover {
+            box-shadow: 0 12px 28px rgba(15,23,42,.07);
+        }
+
+        body.light-theme .performance-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                padding: 22px 14px 40px;
+            }
+
+            .hero {
+                padding: 23px 20px;
+            }
+
+            .hero-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .company-card {
+                padding: 18px;
+            }
+
+            .company-description {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="{% url 'accounts:dashboard' %}" class="brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            Campus<span>AI</span>
+        </a>
+
+        <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                id="themeToggle" type="button" aria-label="Toggle theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <!-- Back Navigation -->
+    <a href="{% url 'placements:dashboard' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Placement Dashboard
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content d-flex align-items-center justify-content-between gap-3">
+            <div>
+                <h1>Company Preparation</h1>
+                <p>
+                    Prepare for your dream company with focused aptitude,
+                    technical assessments and interview preparation resources.
+                </p>
+            </div>
+
+            <div class="hero-icon d-none d-sm-flex">
+                <i class="bi bi-buildings"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Heading and Performance -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+
+        <div>
+            <h5 class="section-heading">
+                <i class="bi bi-grid-fill text-primary me-2"></i>
+                Explore Companies
+            </h5>
+            <p class="section-subtitle mb-0">
+                Select a company to explore its preparation guide.
+            </p>
+        </div>
+
+        <a href="{% url 'placements:company_performance' %}"
+           class="performance-link">
+            <i class="bi bi-graph-up-arrow"></i>
+            My Company Performance
+            <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+    </div>
+
+    <!-- Company Cards -->
+    <div class="row g-3">
+
+        {% for company in companies %}
+
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="company-card">
+
+                <div class="company-top">
+                    <div class="company-icon">
+                        {{ company.name|slice:":1"|upper }}
+                    </div>
+
+                    <span class="company-label">
+                        <i class="bi bi-building me-1"></i>
+                        Company Guide
+                    </span>
+                </div>
+
+                <h4 class="company-name">
+                    {{ company.name }}
+                </h4>
+
+                <p class="company-description">
+                    {{ company.description|default:"Explore company-wise placement preparation and interview guidance."|truncatewords:16 }}
+                </p>
+
+                <hr class="card-divider">
+
+                <div class="topics-title">
+                    Preparation Areas
+                </div>
+
+                <div class="topic-badges">
+                    <span class="topic-badge badge-aptitude">
+                        <i class="bi bi-calculator me-1"></i>
+                        Aptitude
+                    </span>
+
+                    <span class="topic-badge badge-technical">
+                        <i class="bi bi-code-slash me-1"></i>
+                        Technical
+                    </span>
+
+                    <span class="topic-badge badge-interview">
+                        <i class="bi bi-person-video3 me-1"></i>
+                        Interview
+                    </span>
+                </div>
+
+                <a href="{% url 'placements:company_detail' company.id %}"
+                   class="view-button">
+                    View Preparation
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-buildings"></i>
+                </div>
+
+                <h5>No Companies Available</h5>
+
+                <p>
+                    Company preparation details have not been added yet.
+                    Please check again later.
+                </p>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <footer>
+        CampusAI &copy; 2026 · Your College Learning Assistant
+    </footer>
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = document.body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

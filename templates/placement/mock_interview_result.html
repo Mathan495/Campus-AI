@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Results | CampusAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --surface: #151d32;
+            --surface-2: #1b2640;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5f9;
+            --muted: #9ba9c0;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15,23,42,.94);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--primary-light);
+        }
+
+        .theme-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .dashboard-link {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .dashboard-link:hover {
+            color: white;
+        }
+
+        .page-wrapper {
+            max-width: 960px;
+            margin: auto;
+            padding: 38px 16px 60px;
+        }
+
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 30px 22px;
+            background: linear-gradient(115deg,#5425b8,#4338a8,#3730a3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            top: -105px;
+            right: -35px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,.035),
+                        0 0 0 50px rgba(255,255,255,.025);
+        }
+
+        .result-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 13px;
+            border-radius: 18px;
+            color: white;
+            font-size: 27px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.2);
+        }
+
+        .result-header h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-header p {
+            color: rgba(255,255,255,.76);
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .completed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34,197,94,.18);
+            color: #bbf7d0;
+            border: 1px solid rgba(134,239,172,.3);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .result-body {
+            padding: 28px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 750;
+            margin-bottom: 19px;
+        }
+
+        .overview-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            align-items: center;
+            padding: 23px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .score-section {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid rgba(34,197,94,.25);
+            background: rgba(34,197,94,.06);
+            box-shadow: inset 0 0 20px rgba(34,197,94,.04);
+        }
+
+        .score-value {
+            font-size: 31px;
+            font-weight: 800;
+            color: #4ade80;
+            line-height: 1.2;
+        }
+
+        .score-caption {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .score-info {
+            text-align: center;
+        }
+
+        .score-info h3 {
+            font-size: 19px;
+            font-weight: 750;
+            margin-bottom: 6px;
+        }
+
+        .score-info p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .score-total {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--primary-light);
+        }
+
+        .score-total small {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .average-label {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .average-score {
+            font-size: 16px;
+            font-weight: 750;
+            margin-top: 9px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 13px;
+            margin: 19px 0 30px;
+        }
+
+        .stat-card {
+            padding: 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .stat-icon {
+            width: 33px;
+            height: 33px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: rgba(139,92,246,.15);
+            color: #c4b5fd;
+            margin-bottom: 11px;
+            font-size: 15px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .section-divider {
+            border-color: var(--border);
+            opacity: 1;
+            margin: 25px 0;
+        }
+
+        .question-card {
+            padding: 19px;
+            margin-bottom: 15px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: .2s;
+        }
+
+        .question-card:hover {
+            border-color: rgba(139,92,246,.35);
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--primary-light);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .question-score {
+            padding: 6px 11px;
+            background: rgba(139,92,246,.15);
+            border: 1px solid rgba(139,92,246,.2);
+            color: #c4b5fd;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .question-text {
+            font-size: 13px;
+            line-height: 1.7;
+            font-weight: 650;
+            margin-bottom: 17px;
+        }
+
+        .answer-section {
+            padding: 13px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid var(--border);
+            margin-bottom: 13px;
+        }
+
+        .answer-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary-light);
+        }
+
+        .answer-text {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.75;
+            margin: 0;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .feedback-section {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(34,197,94,.055);
+            border: 1px solid rgba(34,197,94,.16);
+        }
+
+        .feedback-label {
+            color: #4ade80;
+            font-size: 11px;
+            font-weight: 750;
+            margin-bottom: 9px;
+        }
+
+        .feedback-text {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+        }
+
+        .empty-state i {
+            font-size: 30px;
+            color: var(--muted);
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 10px 0 0;
+        }
+
+        .btn-dashboard {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 47px;
+            padding: 0 25px;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg,#7c3aed,#4f46e5);
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-dashboard:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124,58,237,.25);
+        }
+
+        .footer-note {
+            color: #71809a;
+            font-size: 10px;
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        /* Light theme */
+        body.light-theme {
+            --bg: #f3f5fb;
+            --surface: #ffffff;
+            --surface-2: #f1f3f9;
+            --border: rgba(15,23,42,.10);
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255,255,255,.95);
+        }
+
+        body.light-theme .brand {
+            color: #172033;
+        }
+
+        body.light-theme .dashboard-link:hover {
+            color: #4f46e5;
+        }
+
+        body.light-theme .answer-section {
+            background: rgba(15,23,42,.025);
+        }
+
+        @media(max-width:650px) {
+            .page-wrapper {
+                padding: 25px 11px 45px;
+            }
+
+            .result-body {
+                padding: 18px 14px;
+            }
+
+            .overview-panel {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+            }
+
+            .stat-icon {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .question-card {
+                padding: 15px;
+            }
+
+            .result-header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <a href="{% url 'placements:dashboard' %}" class="brand">
+            Campus<span>AI</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+                <i class="bi bi-sun-fill" id="themeIcon"></i>
+            </button>
+
+            <a href="{% url 'placements:dashboard' %}" class="dashboard-link">
+                <i class="bi bi-grid me-1"></i> Dashboard
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<main class="page-wrapper">
+
+    <section class="result-card">
+
+        <!-- Header -->
+        <div class="result-header">
+
+            <div class="result-icon">
+                <i class="bi bi-trophy"></i>
+            </div>
+
+            <h1>AI Interview Results</h1>
+
+            <p>Your mock interview has been completed. Review your performance below.</p>
+
+            <span class="completed-badge">
+                <i class="bi bi-check-circle-fill"></i>
+                Interview Completed
+            </span>
+
+        </div>
+
+        <div class="result-body">
+
+            <!-- Performance Overview -->
+            <h5 class="section-title">
+                <i class="bi bi-graph-up-arrow me-2" style="color:var(--primary-light)"></i>
+                Performance Overview
+            </h5>
+
+            <div class="overview-panel">
+
+                <div class="score-section">
+
+                    <div class="score-circle">
+
+                        <div class="score-value">
+                            {{ percentage }}%
+                        </div>
+
+                        <div class="score-caption">
+                            Overall Performance
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="score-info">
+
+                    <h3>{{ interview.category }}</h3>
+
+                    <p>
+                        <i class="bi bi-bar-chart me-1"></i>
+                        {{ interview.difficulty }} Level Interview
+                    </p>
+
+                    <div class="score-total">
+                        {{ total_score|floatformat:1 }}
+                        <small> / {{ total_answered|floatformat:0 }} × 10</small>
+                    </div>
+
+                    <div class="average-label">
+                        Total score earned out of the maximum available score
+                    </div>
+
+                    <div class="average-score">
+                        Average Score: {{ average_score }}/10
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+
+                    <div>
+                        <div class="stat-value">{{ total_answered }}</div>
+                        <div class="stat-label">Questions Answered</div>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-award"></i>
+                    </div>
+
+                    <div>
+                        <div class="stat-value">{{ total_score|floatformat:1 }}</div>
+                        <div class="stat-label">Total Score</div>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <div>
+                        <div class="stat-value">{{ average_score }}/10</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- Individual Results -->
+            <h5 class="section-title">
+                <i class="bi bi-journal-check me-2" style="color:var(--primary-light)"></i>
+                Individual Question Results
+            </h5>
+
+            {% for answer in answers %}
+
+                <article class="question-card">
+
+                    <div class="question-top">
+
+                        <span class="question-number">
+                            <i class="bi bi-chat-square-text"></i>
+                            QUESTION {{ forloop.counter }}
+                        </span>
+
+                        <span class="question-score">
+                            <i class="bi bi-star-fill me-1"></i>
+                            {{ answer.score }}/10
+                        </span>
+
+                    </div>
+
+                    <p class="question-text">
+                        {{ answer.question }}
+                    </p>
+
+                    <div class="answer-section">
+
+                        <div class="answer-label">
+                            <i class="bi bi-person me-1"></i>
+                            YOUR ANSWER
+                        </div>
+
+                        <p class="answer-text">{{ answer.student_answer }}</p>
+
+                    </div>
+
+                    <div class="feedback-section">
+
+                        <div class="feedback-label">
+                            <i class="bi bi-lightbulb me-1"></i>
+                            AI FEEDBACK AND SUGGESTIONS
+                        </div>
+
+                        <p class="feedback-text">{{ answer.ai_feedback }}</p>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <p>No interview answers found.</p>
+                </div>
+
+            {% endfor %}
+
+            <!-- Footer Action -->
+            <div class="text-center mt-4">
+
+                <a href="{% url 'placements:dashboard' %}" class="btn-dashboard">
+                    <i class="bi bi-grid"></i>
+                    Back to Placement Dashboard
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <p class="footer-note">
+        <i class="bi bi-shield-check me-1"></i>
+        CampusAI · Practice, improve and prepare for your career.
+    </p>
+
+</main>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const body = document.body;
+
+    function applyTheme(theme) {
+        body.classList.toggle("light-theme", theme === "light");
+
+        themeIcon.className = theme === "light"
+            ? "bi bi-moon-fill"
+            : "bi bi-sun-fill";
+    }
+
+    const savedTheme = localStorage.getItem("campusai-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = body.classList.contains("light-theme")
+            ? "dark"
+            : "light";
+
+        localStorage.setItem("campusai-theme", newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>

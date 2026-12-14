@@ -1,0 +1,791 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Analytics | CampusAI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary: #635bdb;
+            --primary-soft: #f0efff;
+            --background: #f7f8fc;
+            --surface: #ffffff;
+            --surface-soft: #f8f9fd;
+            --text: #20243a;
+            --muted: #788197;
+            --border: #e7e9f0;
+            --green: #15966b;
+            --orange: #d28a25;
+            --red: #dc4545;
+            --shadow: 0 3px 14px rgba(30, 40, 70, .035);
+        }
+
+        body.dark-theme {
+            --primary: #a49bff;
+            --primary-soft: #29264d;
+            --background: #0d1221;
+            --surface: #151d30;
+            --surface-soft: #1b263d;
+            --text: #edf1fa;
+            --muted: #a1abc0;
+            --border: #2a3650;
+            --green: #54d6a4;
+            --orange: #f3bd68;
+            --red: #ff8585;
+            --shadow: 0 3px 14px rgba(0, 0, 0, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            transition: background .2s, color .2s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            min-height: 68px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+        }
+
+        .logo span:last-child {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .dashboard-link {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dashboard-link:hover {
+            opacity: .9;
+            color: white;
+        }
+
+        /* Main layout */
+
+        .analytics-container {
+            max-width: 1100px;
+            width: 90%;
+            margin: 32px auto 50px;
+        }
+
+        .analytics-heading {
+            margin-bottom: 24px;
+        }
+
+        .analytics-heading .tag {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .analytics-heading h1 {
+            margin: 9px 0;
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .analytics-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Summary cards */
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .analytics-card {
+            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 17px;
+        }
+
+        .card-top p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .analytics-card h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        /* Analytics sections */
+
+        .analytics-section {
+            padding: 23px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 6px;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Subject performance */
+
+        .performance-row {
+            margin-bottom: 23px;
+        }
+
+        .performance-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .performance-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 9px;
+        }
+
+        .performance-info strong {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .performance-info span {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            height: 9px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--surface-soft);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--primary);
+        }
+
+        .performance-category {
+            display: inline-block;
+            margin-top: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .high { color: var(--green); }
+        .medium { color: var(--orange); }
+        .low { color: var(--red); }
+
+        /* Assessment table */
+
+        .analytics-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .analytics-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        .analytics-table th {
+            padding: 14px;
+            background: var(--surface-soft);
+            color: var(--muted);
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .analytics-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .analytics-table tbody tr:hover {
+            background: var(--surface-soft);
+        }
+
+        .table-percentage {
+            color: var(--green) !important;
+            font-weight: 700;
+        }
+
+        /* Academic insights */
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .insight-box {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-soft);
+        }
+
+        .insight-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .insight-box p {
+            margin: 0;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .insight-box strong {
+            color: var(--primary);
+        }
+
+        .insight-note {
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            padding: 28px 12px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* Navigation */
+
+        .analytics-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0 35px;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .action-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-link.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .action-link.primary:hover {
+            opacity: .9;
+        }
+
+        @media(max-width: 850px) {
+            .analytics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .analytics-container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .analytics-heading h1 {
+                font-size: 23px;
+            }
+
+            .analytics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .analytics-card {
+                padding: 15px;
+            }
+
+            .analytics-card h2 {
+                font-size: 21px;
+            }
+
+            .card-top {
+                align-items: flex-start;
+            }
+
+            .card-top p {
+                font-size: 11px;
+            }
+
+            .analytics-section {
+                padding: 17px;
+            }
+
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-link {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .analytics-actions {
+                flex-direction: column;
+            }
+
+            .action-link {
+                justify-content: center;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% url 'accounts:dashboard' %}" class="logo">
+        <span class="logo-icon">C</span>
+        Campus<span>AI</span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-toggle"
+                id="themeToggle" aria-label="Toggle theme"
+                title="Toggle light and dark mode">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </button>
+
+        <a href="{% url 'academics:dashboard' %}"
+           class="dashboard-link">
+            <i class="bi bi-grid"></i>
+            Dashboard
+        </a>
+    </div>
+
+</header>
+
+<main class="analytics-container">
+
+    <!-- Page Heading -->
+
+    <div class="analytics-heading">
+        <span class="tag">PERFORMANCE ANALYTICS</span>
+
+        <h1>Academic Performance Analytics</h1>
+
+        <p>
+            Semester {{ semester.semester_number }}
+            · {{ semester.academic_year }}
+        </p>
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <div class="card-top">
+                <p>Overall Percentage</p>
+                <span class="card-icon">
+                    <i class="bi bi-percent"></i>
+                </span>
+            </div>
+            <h2>{{ overall_percentage }}%</h2>
+        </div>
+
+        <div class="analytics-card">
+            <div class="card-top">
+                <p>Performance Level</p>
+                <span class="card-icon">
+                    <i class="bi bi-award"></i>
+                </span>
+            </div>
+            <h2>{{ overall_category }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <div class="card-top">
+                <p>Total Subjects</p>
+                <span class="card-icon">
+                    <i class="bi bi-book"></i>
+                </span>
+            </div>
+            <h2>{{ total_subjects }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <div class="card-top">
+                <p>Total Assessments</p>
+                <span class="card-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </span>
+            </div>
+            <h2>{{ total_assessments }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Subject-wise Performance -->
+
+    <section class="analytics-section">
+
+        <div class="section-heading">
+            <h2>Subject-wise Performance</h2>
+            <p>Track your assessment percentage for each subject.</p>
+        </div>
+
+        {% if subject_results %}
+
+            {% for subject in subject_results %}
+
+                <div class="performance-row">
+
+                    <div class="performance-info">
+                        <strong>
+                            {{ subject.code }} - {{ subject.name }}
+                        </strong>
+
+                        <span>{{ subject.percentage }}%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width:{% if subject.percentage > 100 %}100{% elif subject.percentage < 0 %}0{% else %}{{ subject.percentage }}{% endif %}%;">
+                        </div>
+                    </div>
+
+                    <span class="performance-category {{ subject.category|lower }}">
+                        {{ subject.category }} Performance
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <i class="bi bi-bar-chart" style="font-size:25px;"></i>
+                <p>No assessment records available yet.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Test-wise Performance -->
+
+    <section class="analytics-section">
+
+        <div class="section-heading">
+            <h2>Test-wise Performance</h2>
+            <p>Compare your marks across different assessment types.</p>
+        </div>
+
+        {% if type_results %}
+
+            <div class="analytics-table-wrapper">
+
+                <table class="analytics-table">
+
+                    <thead>
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Obtained Marks</th>
+                            <th>Maximum Marks</th>
+                            <th>Percentage</th>
+                            <th>Records</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in type_results %}
+                            <tr>
+                                <td>{{ item.name }}</td>
+                                <td>{{ item.obtained }}</td>
+                                <td>{{ item.maximum }}</td>
+                                <td class="table-percentage">
+                                    {{ item.percentage }}%
+                                </td>
+                                <td>{{ item.count }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                No assessment information available.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Academic Insights -->
+
+    <section class="analytics-section">
+
+        <div class="section-heading">
+            <h2>Academic Insights</h2>
+            <p>Highlights based on your available internal assessment records.</p>
+        </div>
+
+        {% if highest_subject %}
+
+            <div class="insights-grid">
+
+                <div class="insight-box">
+                    <div class="insight-label">
+                        <i class="bi bi-trophy"></i>
+                        Highest Performing Subject
+                    </div>
+
+                    <p>
+                        {{ highest_subject.name }}
+                        <strong>{{ highest_subject.percentage }}%</strong>
+                    </p>
+                </div>
+
+                <div class="insight-box">
+                    <div class="insight-label">
+                        <i class="bi bi-graph-down-arrow"></i>
+                        Subject Requiring Attention
+                    </div>
+
+                    <p>
+                        {{ lowest_subject.name }}
+                        <strong>{{ lowest_subject.percentage }}%</strong>
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="insight-note">
+                These insights are based on available internal assessment
+                records, not final university results.
+            </p>
+
+        {% else %}
+
+            <div class="empty-state">
+                Add internal assessment marks to receive academic insights.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Navigation -->
+
+    <div class="analytics-actions">
+
+        <a href="{% url 'academics:internal_assessments' semester.id %}"
+           class="action-link">
+            <i class="bi bi-arrow-left"></i>
+            Internal Assessments
+        </a>
+
+        <a href="{% url 'academics:semester_detail' semester.id %}"
+           class="action-link primary">
+            <i class="bi bi-journal-text"></i>
+            Semester Results
+        </a>
+
+    </div>
+
+</main>
+
+<script>
+    // Theme preference
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeKey = 'campusai-analytics-theme';
+
+    function applyTheme(theme) {
+        document.body.classList.toggle('dark-theme', theme === 'dark');
+
+        themeIcon.className = theme === 'dark'
+            ? 'bi bi-sun-fill'
+            : 'bi bi-moon-stars-fill';
+
+        themeToggle.setAttribute(
+            'aria-label',
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+        );
+    }
+
+    const savedTheme = localStorage.getItem(themeKey) || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', function() {
+        const newTheme = document.body.classList.contains('dark-theme')
+            ? 'light'
+            : 'dark';
+
+        localStorage.setItem(themeKey, newTheme);
+        applyTheme(newTheme);
+    });
+</script>
+
+</body>
+</html>
