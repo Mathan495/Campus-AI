@@ -12,7 +12,7 @@ python manage.py migrate --no-input
 
 if [ ! -f "$SEED_MARKER" ]; then
 
-    echo "Importing existing admin question bank..."
+    echo "Importing existing admin records..."
 
     python manage.py loaddata seed_data.json
 
@@ -20,9 +20,32 @@ if [ ! -f "$SEED_MARKER" ]; then
 
     echo "Question bank imported successfully."
 
-else
+fi
 
-    echo "Question bank already initialized."
+echo "Checking admin account..."
+
+if [ -n "${DJANGO_SUPERUSER_PASSWORD:-}" ]; then
+
+    python manage.py shell -c '
+import os
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+field = User.USERNAME_FIELD
+value = os.environ.get(
+    "DJANGO_SUPERUSER_" + field.upper()
+)
+
+if not value:
+    raise RuntimeError("Missing admin login environment variable")
+
+if not User.objects.filter(**{field: value}).exists():
+    from django.core.management import call_command
+    call_command("createsuperuser", interactive=False)
+    print("Admin account created successfully.")
+else:
+    print("Admin account already exists.")
+'
 
 fi
 
