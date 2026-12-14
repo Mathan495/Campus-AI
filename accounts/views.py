@@ -69,7 +69,7 @@ def login_view(request):
             'Invalid email address or password.'
         )
         if user.is_superuser:
-            return redirect("admin:index")
+            return redirect("admin:dashboard")
 
         return redirect("accounts:dashboard")
 
