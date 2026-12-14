@@ -68,12 +68,30 @@ def login_view(request):
             request,
             'Invalid email address or password.'
         )
+        if user.is_superuser:
+            return redirect("admin:index")
+
+        return redirect("accounts:dashboard")
 
     return render(request, 'login.html')
 
 
 @login_required
 def dashboard_view(request):
+    # Redirect administrators to Django Admin
+    if request.user.is_superuser:
+        return redirect("admin:index")
+
+    # Check whether the student profile exists
+    if not hasattr(request.user, "student_profile"):
+
+        messages.error(
+            request,
+            "Your student profile is missing. "
+            "Please contact the administrator."
+        )
+
+        return redirect("home")
 
     profile = request.user.student_profile
 
